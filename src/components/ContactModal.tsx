@@ -108,7 +108,7 @@ export function ContactModal({ onClose }: ContactModalProps) {
               <RollButton
                 type="submit"
                 label="Отправить бриф"
-                className="contact-submit"
+                className="lime"
               />
             </div>
           </form>

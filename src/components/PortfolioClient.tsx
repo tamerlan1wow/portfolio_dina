@@ -1,78 +1,42 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Lenis from "lenis";
+import { POSTERS, PROJECTS, SITE_META } from "@/data/portfolio";
 import {
-  POSTERS,
-  SITE_META,
-  TRAIL_IMAGES,
-  WORKS,
-} from "@/data/portfolio";
-import { FitText } from "./FitText";
-import { SplitText } from "./SplitText";
+  AlterStarSigil,
+  ChromeStarBadge,
+  CyberSigilOrb,
+  NeoTribalWing,
+  PortraitAuraVector,
+  TeamGlyph,
+  VectorSectionDivider,
+} from "./NeoVectors";
+import { SiteHeader } from "./SiteHeader";
+import { SiteFooter } from "./SiteFooter";
 import { RollButton } from "./RollButton";
-import { CursorTrail } from "./CursorTrail";
-import { WorksMasonry } from "./WorksMasonry";
-import { PosterWall } from "./PosterWall";
-import { Lightbox, type LightboxEntry } from "./Lightbox";
+import { Lightbox, type LightboxImageItem } from "./Lightbox";
 import { ContactModal } from "./ContactModal";
 
-type LightboxState =
-  | {
-      source: "works" | "posters";
-      itemIndex: number;
-      slideIndex: number;
-    }
-  | null;
-
 export function PortfolioClient() {
-  const heroRef = useRef<HTMLElement>(null);
-  const heroNameWrapRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
-
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [lightbox, setLightbox] = useState<LightboxState>(null);
   const [contactOpen, setContactOpen] = useState(false);
+  const [posterLightboxIdx, setPosterLightboxIdx] = useState<number | null>(null);
 
-  const modalActive = Boolean(lightbox || contactOpen || mobileMenuOpen);
-
-  // Build LightboxEntry lists for Works & Posters
-  const workLightboxItems: LightboxEntry[] = useMemo(
-    () =>
-      WORKS.map((w) => ({
-        id: w.id,
-        title: w.title,
-        category: w.category,
-        year: w.year,
-        description: w.description,
-        palette: w.palette,
-        typography: w.typography,
-        media: w.media,
-      })),
-    []
-  );
-
-  const posterLightboxItems: LightboxEntry[] = useMemo(
+  const posterLightboxItems: LightboxImageItem[] = useMemo(
     () =>
       POSTERS.map((p) => ({
-        id: p.id,
-        title: p.title,
-        category: p.category,
-        year: p.year,
+        src: p.src,
+        alt: p.title,
+        title: `${p.number} · ${p.title}`,
+        category: `${p.category} · ${p.year}`,
         description: p.description,
-        media: [
-          {
-            src: p.src,
-            width: p.width,
-            height: p.height,
-            alt: p.title,
-          },
-        ],
       })),
     []
   );
 
-  // Initialize Lenis smooth scroll
+  // Smooth scroll with Lenis
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -80,8 +44,8 @@ export function PortfolioClient() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
-      wheelMultiplier: 0.9,
+      lerp: 0.09,
+      wheelMultiplier: 0.92,
       smoothWheel: true,
     });
     lenisRef.current = lenis;
@@ -100,9 +64,9 @@ export function PortfolioClient() {
     };
   }, []);
 
-  // Lock body scroll & pause Lenis when modal or mobile menu is open
+  // Pause Lenis while a modal is open
   useEffect(() => {
-    if (modalActive) {
+    if (contactOpen || posterLightboxIdx !== null) {
       document.body.classList.add("modal-open");
       lenisRef.current?.stop();
     } else {
@@ -112,45 +76,9 @@ export function PortfolioClient() {
     return () => {
       document.body.classList.remove("modal-open");
     };
-  }, [modalActive]);
+  }, [contactOpen, posterLightboxIdx]);
 
-  // Hero scroll parallax: scale 1 -> 0.6, blur 0 -> 15px, hide hero past 100vh
-  useEffect(() => {
-    const hero = heroRef.current;
-    const nameWrap = heroNameWrapRef.current;
-    if (!hero || !nameWrap) return;
-
-    const onScroll = () => {
-      const y = window.scrollY;
-      const vh = window.innerHeight || 1;
-      const docHeight = Math.max(
-        document.documentElement.scrollHeight - vh,
-        vh
-      );
-      const progress = Math.min(Math.max(y / (docHeight * 0.25), 0), 1);
-
-      const scale = 1 - progress * 0.4;
-      const blur = progress * 15;
-      nameWrap.style.transform = `scale(${scale.toFixed(4)})`;
-      nameWrap.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
-
-      if (y > vh) {
-        hero.classList.add("is-hidden");
-      } else {
-        hero.classList.remove("is-hidden");
-      }
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  // Scroll reveal for [data-reveal] blocks
+  // Scroll-reveal observer
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     if (nodes.length === 0) return;
@@ -164,7 +92,7 @@ export function PortfolioClient() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
 
     nodes.forEach((n) => io.observe(n));
@@ -172,10 +100,9 @@ export function PortfolioClient() {
   }, []);
 
   const scrollToTarget = useCallback((selector: string) => {
-    setMobileMenuOpen(false);
     if (selector === "#top") {
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { duration: 1.5 });
+        lenisRef.current.scrollTo(0, { duration: 1.3 });
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -184,403 +111,437 @@ export function PortfolioClient() {
     const target = document.querySelector<HTMLElement>(selector);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.5, offset: -24 });
+      lenisRef.current.scrollTo(target, { duration: 1.3, offset: -64 });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }
   }, []);
 
-  const openContact = useCallback(() => {
-    setMobileMenuOpen(false);
-    setContactOpen(true);
-  }, []);
-
   return (
     <div id="top">
-      {/* ===================================================
-          FIXED 100DVH HERO (Slides beneath .page curtain)
-          =================================================== */}
-      <header ref={heroRef} id="hero" className="hero">
-        {/* Desktop 4-column topbar */}
-        <div className="topbar grid4">
-          <div className="topbar-col">
-            <a
-              href="#top"
-              className="brand-link"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget("#top");
-              }}
-            >
-              {SITE_META.fullName}
-            </a>
-            <nav className="main-nav" aria-label="Основная навигация">
-              <a
-                href="#works"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget("#works");
-                }}
-              >
-                Работы
-              </a>
-              <a
-                href="#posters"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget("#posters");
-                }}
-              >
-                Плакаты
-              </a>
-              <a
-                href="#about"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget("#about");
-                }}
-              >
-                Обо мне
-              </a>
-            </nav>
+      <SiteHeader
+        isHome
+        onNavigateHash={scrollToTarget}
+        onOpenContact={() => setContactOpen(true)}
+      />
+
+      <main>
+        {/* =======================================================
+            HERO — ALTERNATIVE VECTOR EDITORIAL OPENING
+            ======================================================= */}
+        <section className="hero">
+          <CyberSigilOrb className="hero-orb spin-slow" />
+
+          <div className="wrap hero-inner">
+            <div className="hero-eyebrow">
+              <span className="eyebrow-pill eyebrow-pill-accent">
+                <ChromeStarBadge width={18} height={18} />
+                <span>{SITE_META.role}</span>
+              </span>
+              <div className="hero-meta-right">
+                <span>PORTFOLIO 2026</span>
+                <span>·</span>
+                <span>VISUAL COMMUNICATION</span>
+              </div>
+            </div>
+
+            <div className="hero-title-block">
+              <div className="hero-name-row">
+                <h1 className="hero-display-first">{SITE_META.firstName}</h1>
+                <AlterStarSigil className="hero-star-inline float-gentle" />
+                <span className="hero-serif-tag">Graphic Designer</span>
+              </div>
+              <p className="hero-display-last">{SITE_META.lastName}</p>
+            </div>
+
+            <div className="hero-grid">
+              <div className="hero-copy-col">
+                <div className="hero-intro">
+                  {SITE_META.heroIntro.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+
+                <div className="hero-cta-row">
+                  <RollButton
+                    label={`${SITE_META.worksCtaLabel} ↓`}
+                    className="lime"
+                    onClick={() => scrollToTarget("#works")}
+                  />
+                  <RollButton
+                    label="Обо мне"
+                    className="outline"
+                    onClick={() => scrollToTarget("#about")}
+                  />
+                </div>
+
+                <div className="hero-wing-strip">
+                  <NeoTribalWing className="hero-wing-svg" />
+                  <div className="hero-tags">
+                    <span className="tag-chip">Айдентика</span>
+                    <span className="tag-chip">Упаковка</span>
+                    <span className="tag-chip">Типографика</span>
+                    <span className="tag-chip">Плакаты</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Fragments of original portfolio works */}
+              <div className="hero-collage">
+                {SITE_META.heroFragments.map((frag, idx) => {
+                  const className = `fragment-card fragment-card-${idx + 1}`;
+                  const content = (
+                    <>
+                      <img src={frag.src} alt={frag.alt} loading="eager" />
+                      <span className="fragment-stamp">{frag.label}</span>
+                    </>
+                  );
+
+                  return frag.href.startsWith("#") ? (
+                    <a
+                      key={frag.label}
+                      href={frag.href}
+                      className={className}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToTarget(frag.href);
+                      }}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <Link key={frag.label} href={frag.href} className={className}>
+                      {content}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-
-          <div className="topbar-col">
-            <span className="col-title">Направления</span>
-            <ul className="col-list">
-              {SITE_META.services.map((service) => (
-                <li key={service}>{service}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="topbar-col">
-            <span className="col-title">Контакты</span>
-            <ul className="col-list">
-              {SITE_META.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openContact();
-                    }}
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="topbar-col right">
-            <RollButton label={SITE_META.ctaLabel} onClick={openContact} />
-          </div>
-        </div>
-
-        {/* Mobile top bar (< 810px) */}
-        <div className="m-bar">
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget("#top");
-            }}
-          >
-            {SITE_META.fullName}
-          </a>
-          <button
-            type="button"
-            className={`burger ${mobileMenuOpen ? "open" : ""}`}
-            aria-label={mobileMenuOpen ? "Закрыть меню" : "Открыть меню"}
-            aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((v) => !v)}
-          >
-            <span />
-            <span />
-          </button>
-        </div>
-
-        {/* Interactive 3D Cursor Poster Trail */}
-        <CursorTrail images={TRAIL_IMAGES} heroOnly />
-
-        {/* Giant edge-to-edge display first name */}
-        <div ref={heroNameWrapRef} className="hero-name-wrap">
-          <FitText
-            text={SITE_META.firstName}
-            as="h1"
-            id="heroName"
-            className="hero-name"
-            maxViewportHeightRatio={0.58}
-          />
-        </div>
-      </header>
-
-      {/* Mobile full-screen navigation drawer */}
-      <div className={`m-drawer ${mobileMenuOpen ? "open" : ""}`} aria-hidden={!mobileMenuOpen}>
-        <nav className="m-drawer-nav" aria-label="Мобильное меню">
-          <a
-            href="#works"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget("#works");
-            }}
-          >
-            Работы
-          </a>
-          <a
-            href="#posters"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget("#posters");
-            }}
-          >
-            Плакаты
-          </a>
-          <a
-            href="#about"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget("#about");
-            }}
-          >
-            Обо мне
-          </a>
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              openContact();
-            }}
-          >
-            {SITE_META.ctaLabel}
-          </a>
-        </nav>
-
-        <div className="m-drawer-meta">
-          <div>
-            <span className="col-title">Направления</span>
-            <ul className="col-list">
-              {SITE_META.services.slice(0, 5).map((service) => (
-                <li key={service}>{service}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <span className="col-title">Контакты</span>
-            <ul className="col-list">
-              {SITE_META.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openContact();
-                    }}
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* Spacer matching fixed 100dvh Hero */}
-      <div className="hero-spacer" aria-hidden="true" />
-
-      {/* ===================================================
-          MAIN CONTENT CURTAIN (Slides up over Hero)
-          =================================================== */}
-      <main className="page">
-        {/* Intro Lead Statement */}
-        <SplitText text={SITE_META.introLead} as="p" className="lead" indent />
-
-        {/* Works Section */}
-        <section id="works" className="block">
-          <div className="section-head">
-            <h2 className="h2">Работы</h2>
-            <span className="section-meta">{SITE_META.tagline}</span>
-          </div>
-
-          <WorksMasonry
-            works={WORKS}
-            onSelectWork={(workIndex, slideIndex) =>
-              setLightbox({ source: "works", itemIndex: workIndex, slideIndex })
-            }
-          />
         </section>
 
-        {/* Poster Wall Section */}
-        <section id="posters" className="block">
-          <div className="section-head">
-            <h2 className="h2">Плакаты</h2>
-            <span className="section-meta">
-              Типографика · Афиши · Рекламная графика
-            </span>
-          </div>
+        <div className="divider-band on-milk">
+          <VectorSectionDivider className="divider-svg" />
+        </div>
 
-          <PosterWall
-            posters={POSTERS}
-            onSelectPoster={(posterIndex) =>
-              setLightbox({
-                source: "posters",
-                itemIndex: posterIndex,
-                slideIndex: 0,
-              })
-            }
-          />
-        </section>
+        {/* =======================================================
+            SECTION 01: WORKS — 5 CONSOLIDATED BRAND PROJECTS
+            ======================================================= */}
+        <section id="works" className="works-section">
+          <div className="wrap">
+            <div className="sec-head" data-reveal>
+              <div>
+                <div className="sec-kicker" style={{ color: "var(--lime)" }}>
+                  <AlterStarSigil width={16} height={18} />
+                  <span>01 · Избранные проекты</span>
+                </div>
+                <div className="sec-title-row">
+                  <h2 className="sec-title">Работы</h2>
+                  <span className="sec-serif-sub">Selected Works</span>
+                </div>
+              </div>
+              <p className="sec-note">
+                Пять цельных проектов: от дипломной айдентики бренда одежды ALTER и
+                кофейни AROMA до упаковки DRAVIX, спортивного стиля VESORA и
+                фестивальной графики TYPOMANIA.
+              </p>
+            </div>
 
-        {/* About Section */}
-        <section id="about" className="about">
-          <SplitText text={SITE_META.aboutLead} as="p" className="lead" indent />
-
-          <div className="rows">
-            {SITE_META.aboutRows.map((row, idx) => (
-              <div key={row.heading} className="row">
-                <h3 data-reveal style={{ transitionDelay: `${idx * 60}ms` }}>
-                  {row.heading}
-                </h3>
-
-                {idx === 0 ? (
-                  <div
-                    className="row-bio-grid"
-                    data-reveal
-                    style={{ transitionDelay: "120ms" }}
-                  >
-                    <div className="portrait-frame">
+            <div className="works-grid">
+              {PROJECTS.map((project) => (
+                <Link
+                  key={project.slug}
+                  href={`/projects/${project.slug}`}
+                  className={`project-card ${project.featured ? "is-featured" : ""}`}
+                  style={
+                    {
+                      "--card-accent": project.theme.accent,
+                      "--card-accent-ink": project.theme.accentInk,
+                    } as React.CSSProperties
+                  }
+                  data-reveal
+                >
+                  <div className="project-visual-col">
+                    <div className="project-cover-wrap">
                       <img
-                        src={SITE_META.portrait.src}
-                        alt={SITE_META.portrait.alt}
-                        loading="lazy"
-                        decoding="async"
+                        src={project.cover.src}
+                        alt={project.cover.alt}
+                        loading={project.featured ? "eager" : "lazy"}
                       />
+                      <span className="project-index-badge">
+                        PROJECT {project.number}
+                      </span>
+                      {project.featured && (
+                        <span className="project-featured-badge">
+                          ДИПЛОМНЫЙ КЕЙС
+                        </span>
+                      )}
                     </div>
-                    <div className="row-text" style={{ gridColumn: "auto" }}>
-                      {row.paragraphs.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
+
+                    {project.previewGallery.length > 0 && (
+                      <div
+                        className="project-thumbs"
+                        style={{
+                          gridTemplateColumns: `repeat(${project.previewGallery.length}, minmax(0, 1fr))`,
+                        }}
+                      >
+                        {project.previewGallery.map((thumb) => (
+                          <div key={thumb.src} className="project-thumb">
+                            <img
+                              src={thumb.src}
+                              alt={thumb.alt}
+                              loading="lazy"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="project-body">
+                    <div>
+                      <div className="project-meta-top">
+                        <span>{project.category}</span>
+                        <span>{project.year}</span>
+                      </div>
+
+                      <h3 className="project-card-title">
+                        {project.displayTitle}
+                      </h3>
+
+                      <p className="project-summary">{project.summary}</p>
+
+                      <div className="project-deliverables">
+                        {project.deliverables.map((item) => (
+                          <span key={item} className="deliverable-pill">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="project-card-footer">
+                      <div
+                        className="palette-dots"
+                        aria-label="Палитра проекта"
+                      >
+                        {project.palette.map((c) => (
+                          <span
+                            key={c.hex}
+                            className="palette-dot"
+                            title={`${c.name} (${c.hex})`}
+                            style={{ backgroundColor: c.hex }}
+                          />
+                        ))}
+                      </div>
+
+                      <span className="open-case-cta">
+                        <span>Открыть кейс</span>
+                        <span aria-hidden="true">→</span>
+                      </span>
                     </div>
                   </div>
-                ) : (
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =======================================================
+            SECTION 02: POSTER DESIGN — ASYMMETRIC EDITORIAL GALLERY
+            ======================================================= */}
+        <section id="posters" className="posters-section">
+          <div className="wrap">
+            <div className="sec-head" data-reveal>
+              <div>
+                <div className="sec-kicker" style={{ color: "var(--cobalt)" }}>
+                  <AlterStarSigil width={16} height={18} />
+                  <span>02 · Плакатная графика</span>
+                </div>
+                <div className="sec-title-row">
+                  <h2 className="sec-title">Плакаты</h2>
+                  <span className="sec-serif-sub">Poster Design</span>
+                </div>
+              </div>
+              <p className="sec-note">
+                Эксперименты с композицией, типографикой и фактурой. Каждый плакат
+                представлен в оригинальных пропорциях: нажмите на любой, чтобы
+                рассмотреть в увеличенном виде.
+              </p>
+            </div>
+
+            <div className="posters-asymmetric">
+              {POSTERS.map((poster, idx) => (
+                <article
+                  key={poster.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Увеличить плакат ${poster.title}`}
+                  className={`poster-card poster-slot-${idx}`}
+                  onClick={() => setPosterLightboxIdx(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setPosterLightboxIdx(idx);
+                    }
+                  }}
+                  data-reveal
+                >
                   <div
-                    className="row-text"
-                    data-reveal
-                    style={{ transitionDelay: `${idx * 60 + 80}ms` }}
+                    className="poster-frame"
+                    style={{ aspectRatio: `${poster.width} / ${poster.height}` }}
                   >
-                    {row.paragraphs.map((p) => (
-                      <p key={p}>{p}</p>
+                    <img src={poster.src} alt={poster.title} loading="lazy" />
+                    <span className="poster-zoom-chip">Увеличить ↗</span>
+                  </div>
+                  <div className="poster-caption">
+                    <div className="poster-title-group">
+                      <span className="poster-num">{poster.number}</span>
+                      <span className="poster-name">{poster.title}</span>
+                    </div>
+                    <span className="poster-cat">{poster.category}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =======================================================
+            SECTION 03: ABOUT ME — PORTRAIT, EDUCATION & PHILOSOPHY
+            ======================================================= */}
+        <section id="about" className="about-section">
+          <div className="wrap">
+            <div className="sec-head" data-reveal>
+              <div>
+                <div className="sec-kicker" style={{ color: "var(--cobalt)" }}>
+                  <AlterStarSigil width={16} height={18} />
+                  <span>03 · Обо мне</span>
+                </div>
+                <div className="sec-title-row">
+                  <h2 className="sec-title">Обо мне</h2>
+                  <span className="sec-serif-sub">About Me</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="about-grid">
+              <div className="about-left" data-reveal>
+                <div className="portrait-wrapper">
+                  <PortraitAuraVector className="portrait-aura" />
+                  <div className="portrait-box">
+                    <img
+                      src={SITE_META.portrait.src}
+                      alt={SITE_META.portrait.alt}
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+
+                <div className="edu-card">
+                  <span className="edu-label">ОБРАЗОВАНИЕ</span>
+                  <h3 className="edu-school">
+                    {SITE_META.about.education.institution}
+                  </h3>
+                  <p className="edu-meta">
+                    Специальность: {SITE_META.about.education.major} · Выпуск{" "}
+                    {SITE_META.about.education.graduationYear}
+                  </p>
+                  <p className="edu-meta">
+                    {SITE_META.about.education.additional}
+                  </p>
+                </div>
+              </div>
+
+              <div className="about-right" data-reveal>
+                <span className="about-status-pill">
+                  <AlterStarSigil width={14} height={16} />
+                  <span>{SITE_META.about.status}</span>
+                </span>
+
+                <blockquote className="about-pull">
+                  «В своей работе я стремлюсь объединять выразительность,
+                  продуманность и функциональность»
+                </blockquote>
+
+                <div className="about-paragraphs">
+                  {SITE_META.about.paragraphs.map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                </div>
+
+                <div id="services" className="directions-block">
+                  <span className="directions-title">
+                    НАПРАВЛЕНИЯ ИНТЕРЕСОВ
+                  </span>
+                  <div className="directions-chips">
+                    {SITE_META.services.map((service) => (
+                      <span key={service} className="direction-chip">
+                        {service}
+                      </span>
                     ))}
                   </div>
-                )}
+                </div>
               </div>
-            ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =======================================================
+            SECTION 04: WHAT I CAN BRING TO YOUR TEAM (9 BLOCKS)
+            ======================================================= */}
+        <section id="team" className="team-section">
+          <div className="wrap">
+            <div className="sec-head" data-reveal>
+              <div>
+                <div className="sec-kicker" style={{ color: "var(--lime)" }}>
+                  <AlterStarSigil width={16} height={18} />
+                  <span>04 · Полезность для команды</span>
+                </div>
+                <div className="sec-title-row">
+                  <h2 className="sec-title">Чем я полезна команде</h2>
+                  <span className="sec-serif-sub">
+                    What I Can Bring to Your Team
+                  </span>
+                </div>
+              </div>
+              <p className="sec-note">{SITE_META.teamIntro}</p>
+            </div>
+
+            <div className="team-grid">
+              {SITE_META.teamCapabilities.map((cap, idx) => (
+                <div
+                  key={cap.number}
+                  className={`team-card accent-${cap.accent}`}
+                  data-reveal
+                >
+                  <div className="team-card-top">
+                    <TeamGlyph index={idx} className="team-glyph" />
+                    <span className="team-num">{cap.number}</span>
+                  </div>
+                  <h3 className="team-card-title">{cap.title}</h3>
+                  <p className="team-card-detail">{cap.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </main>
 
-      {/* ===================================================
-          FULL-VIEWPORT FOOTER
-          =================================================== */}
-      <footer className="footer">
-        <div className="grid4 footer-top">
-          <div data-reveal>
-            <span className="col-title">Направления</span>
-            <ul className="col-list">
-              {SITE_META.services.map((service) => (
-                <li key={service}>{service}</li>
-              ))}
-            </ul>
-          </div>
+      <SiteFooter
+        onOpenContact={() => setContactOpen(true)}
+        onScrollTop={() => scrollToTarget("#top")}
+      />
 
-          <div data-reveal style={{ transitionDelay: "120ms" }}>
-            <span className="col-title">Образование и диплом</span>
-            <ul className="col-list">
-              {SITE_META.education.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div data-reveal style={{ transitionDelay: "240ms" }}>
-            <span className="col-title">Контакты</span>
-            <ul className="col-list">
-              {SITE_META.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openContact();
-                    }}
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="right" data-reveal style={{ transitionDelay: "360ms" }}>
-            <RollButton label={SITE_META.ctaLabel} onClick={openContact} />
-          </div>
-        </div>
-
-        {/* Footer cursor poster trail over surname */}
-        <CursorTrail images={TRAIL_IMAGES} className="footer-trail" />
-
-        {/* Giant edge-to-edge display surname */}
-        <FitText
-          text={SITE_META.lastName}
-          as="p"
-          className="footer-name"
-        />
-
-        {/* Footer bottom bar */}
-        <div className="grid4 footer-bottom">
-          <span>© 2026 {SITE_META.fullName}</span>
-          <span>{SITE_META.updatedLabel}</span>
-          <a
-            href="#top"
-            className="last-col right"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget("#top");
-            }}
-          >
-            Наверх ↑
-          </a>
-        </div>
-      </footer>
-
-      {/* ===================================================
-          LIGHTBOX MODAL
-          =================================================== */}
-      {lightbox && (
+      {posterLightboxIdx !== null && (
         <Lightbox
-          items={
-            lightbox.source === "works"
-              ? workLightboxItems
-              : posterLightboxItems
-          }
-          itemIndex={lightbox.itemIndex}
-          slideIndex={lightbox.slideIndex}
-          onChange={(nextItemIndex, nextSlideIndex) =>
-            setLightbox({
-              source: lightbox.source,
-              itemIndex: nextItemIndex,
-              slideIndex: nextSlideIndex,
-            })
-          }
-          onClose={() => setLightbox(null)}
+          items={posterLightboxItems}
+          index={posterLightboxIdx}
+          onChangeIndex={setPosterLightboxIdx}
+          onClose={() => setPosterLightboxIdx(null)}
         />
       )}
 
-      {/* ===================================================
-          CONTACT MODAL
-          =================================================== */}
       {contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}
     </div>
   );
