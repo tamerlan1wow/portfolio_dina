@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { BrandProject } from "@/data/portfolio";
-import { AlterStarSigil, WireframeMeshDivider } from "./NeoVectors";
+import { AlterStarSigil } from "./NeoVectors";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { Lightbox, type LightboxImageItem } from "./Lightbox";
@@ -46,9 +46,7 @@ export function ProjectCaseClient({
   }, [project]);
 
   useEffect(() => {
-    const nodes = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-reveal]")
-    );
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     if (nodes.length === 0) return;
 
     const io = new IntersectionObserver(
@@ -76,9 +74,10 @@ export function ProjectCaseClient({
 
   return (
     <div id="top">
-      <SiteHeader dark onOpenContact={() => setContactOpen(true)} />
+      <SiteHeader onOpenContact={() => setContactOpen(true)} />
 
       <main>
+        {/* Project-branded dark gallery Hero */}
         <section
           className="case-hero"
           style={
@@ -94,9 +93,10 @@ export function ProjectCaseClient({
           <div className="wrap">
             <div className="case-back-row">
               <Link href="/#works" className="case-back-link">
-                <span>Назад к проектам</span>
+                <span aria-hidden="true">←</span>
+                <span>Все проекты</span>
               </Link>
-              <span className="font-condensed" style={{ opacity: 0.78 }}>
+              <span className="font-condensed" style={{ opacity: 0.72 }}>
                 {project.category} · {project.year}
               </span>
             </div>
@@ -109,25 +109,6 @@ export function ProjectCaseClient({
                 </div>
                 <h1 className="case-title">{project.displayTitle}</h1>
                 <p className="case-summary">{project.summary}</p>
-
-                <div className="case-stats-row">
-                  <div className="case-stat-pill">
-                    <span className="case-stat-val">
-                      {String(project.sections.length).padStart(2, "0")}
-                    </span>
-                    <span className="case-stat-lbl">Визуальных блока</span>
-                  </div>
-                  <div className="case-stat-pill">
-                    <span className="case-stat-val">
-                      {String(allImages.length).padStart(2, "0")}
-                    </span>
-                    <span className="case-stat-lbl">Материалов в кейсе</span>
-                  </div>
-                  <div className="case-stat-pill">
-                    <span className="case-stat-val">{project.year}</span>
-                    <span className="case-stat-lbl">Год разработки</span>
-                  </div>
-                </div>
               </div>
 
               <div className="case-meta-box">
@@ -137,12 +118,10 @@ export function ProjectCaseClient({
                 </div>
 
                 <div className="case-meta-row">
-                  <span className="case-meta-label">КЛЮЧЕВЫЕ НОСИТЕЛИ</span>
-                  <ul className="case-deliverables-list">
-                    {project.deliverables.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                  <span className="case-meta-label">СОСТАВ ПРОЕКТА</span>
+                  <span className="case-meta-val">
+                    {project.deliverables.join(" · ")}
+                  </span>
                 </div>
 
                 <div className="case-meta-row">
@@ -168,21 +147,11 @@ export function ProjectCaseClient({
               </blockquote>
             )}
           </div>
-
-          <div className="case-hero-mesh" aria-hidden="true">
-            <WireframeMeshDivider withLimeRule={false} />
-          </div>
         </section>
 
+        {/* Sequential Visual Chapters on cohesive dark #131313 gallery surface */}
         <section className="case-chapters">
-          <div
-            className="wrap"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "clamp(52px, 6vw, 88px)",
-            }}
-          >
+          <div className="wrap case-chapters-inner">
             {project.sections.map((section) => {
               const layoutClass =
                 section.layout === "grid-3"
@@ -281,6 +250,7 @@ export function ProjectCaseClient({
                           {item.caption && (
                             <figcaption className="case-figcaption">
                               <span>{item.caption}</span>
+                              <span aria-hidden="true">↗</span>
                             </figcaption>
                           )}
                         </figure>
@@ -293,6 +263,7 @@ export function ProjectCaseClient({
           </div>
         </section>
 
+        {/* Next / Previous Project Navigation */}
         <section className="case-next-nav">
           <div className="wrap">
             <div className="case-next-grid">
@@ -301,7 +272,7 @@ export function ProjectCaseClient({
                 className="case-nav-card"
               >
                 <span className="case-nav-dir">
-                  ПРЕДЫДУЩИЙ ПРОЕКТ · {prevProject.number}
+                  ← ПРЕДЫДУЩИЙ ПРОЕКТ · {prevProject.number}
                 </span>
                 <span className="case-nav-title">
                   {prevProject.displayTitle}
@@ -313,7 +284,7 @@ export function ProjectCaseClient({
                 className="case-nav-card is-right"
               >
                 <span className="case-nav-dir">
-                  СЛЕДУЮЩИЙ ПРОЕКТ · {nextProject.number}
+                  СЛЕДУЮЩИЙ ПРОЕКТ · {nextProject.number} →
                 </span>
                 <span className="case-nav-title">
                   {nextProject.displayTitle}
@@ -325,7 +296,6 @@ export function ProjectCaseClient({
       </main>
 
       <SiteFooter
-        compact
         onOpenContact={() => setContactOpen(true)}
         onScrollTop={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       />

@@ -56,7 +56,6 @@ export interface PosterItem {
   src: string;
   width: number;
   height: number;
-  span: "featured" | "tall" | "standard" | "offset";
 }
 
 export interface TeamCapability {
@@ -66,106 +65,93 @@ export interface TeamCapability {
   accent: "lime" | "cobalt" | "silver" | "violet";
 }
 
-export interface ToolSkillItem {
-  code: string;
-  name: string;
-  category: string;
-  accent: "lime" | "cobalt" | "silver" | "violet";
-}
+export const WHATSAPP_NUMBER = "77081795384";
+export const WHATSAPP_DISPLAY = "+7 708 179 53 84";
+export const WHATSAPP_URL =
+  "https://wa.me/77081795384?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%94%D0%B8%D0%BD%D0%B0!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82.";
 
 export const SITE_META = {
   fullName: "Дина Шаймергенова",
   firstName: "Дина",
   lastName: "Шаймергенова",
-  role: "Начинающий графический дизайнер",
+  role: "Графический дизайнер",
   tagline: "Айдентика · Упаковка · Полиграфия · Мерч · 2026",
-  ctaLabel: "Обсудить проект",
-  worksCtaLabel: "Смотреть работы",
-  heroCategories: [
-    { label: "АЙДЕНТИКА", href: "/projects/alter" },
-    { label: "УПАКОВКА", href: "/projects/dravix" },
-    { label: "ПОЛИГРАФИЯ", href: "#posters" },
-    { label: "МЕРЧ", href: "/projects/alter" },
-  ],
-  typingRoles: [
-    "Брендинг и фирменный стиль",
-    "Упаковка и POS-носители",
-    "Экспериментальная типографика",
-    "Плакатная и рекламная графика",
-  ],
-  toolStack: [
-    { code: "Ai", name: "Adobe Illustrator", category: "Вектор и знаки", accent: "lime" },
-    { code: "Ps", name: "Adobe Photoshop", category: "Коллаж и мокапы", accent: "cobalt" },
-    { code: "Id", name: "Adobe InDesign", category: "Полиграфия и меню", accent: "violet" },
-    { code: "Fg", name: "Figma", category: "Презентации и макеты", accent: "silver" },
-    { code: "ID", name: "Айдентика", category: "Фирменные системы", accent: "lime" },
-    { code: "PK", name: "Упаковка", category: "Шоубоксы и этикетки", accent: "cobalt" },
-    { code: "TY", name: "Типографика", category: "Акциденция и сетки", accent: "silver" },
-    { code: "PL", name: "Плакаты", category: "Афиши и key visual", accent: "violet" },
-    { code: "MR", name: "Мерч и носители", category: "Текстиль и принты", accent: "lime" },
-    { code: "MB", name: "Мудборды", category: "Визуальный ресёрч", accent: "cobalt" },
-  ] as ToolSkillItem[],
-  heroIntro: [
-    "Я графический дизайнер, интересующийся брендингом, айдентикой, упаковкой, редакционным и рекламным дизайном.",
-    "Мне близки визуальные эксперименты, необычная типографика, композиция и поиск индивидуального характера каждого проекта.",
-  ],
-  heroFragments: [
-    {
-      src: "/images/alter-longsleeve-outside.jpg",
-      alt: "ALTER Outside the Frame",
-      label: "ALTER · 01",
-      href: "/projects/alter",
-    },
-    {
-      src: "/images/poster-design.jpg",
-      alt: "Экспериментальный плакат DESIGN",
-      label: "POSTER · DESIGN",
-      href: "#posters",
-    },
-    {
-      src: "/images/vesora-sneaker.jpg",
-      alt: "VESORA Sportswear",
-      label: "VESORA · 04",
-      href: "/projects/vesora",
-    },
-  ],
+  updatedLabel: "Астана · 2026",
+  ctaLabel: "Написать в WhatsApp",
+  briefCtaLabel: "Обсудить проект",
+  whatsappNumber: WHATSAPP_NUMBER,
+  whatsappDisplay: WHATSAPP_DISPLAY,
+  whatsappUrl: WHATSAPP_URL,
   services: [
-    "Айдентика и фирменный стиль",
+    "Айдентика",
     "Брендинг",
     "Дизайн упаковки",
-    "Полиграфия и меню",
-    "Мерч и фирменные носители",
+    "Полиграфия",
+    "Мерч и носители",
     "Редакционный дизайн",
-    "Рекламная и плакатная графика",
+    "Рекламная графика",
   ],
   socials: [
-    { label: "Telegram", href: "#contact" },
-    { label: "Instagram", href: "#contact" },
-    { label: "Behance", href: "#contact" },
+    { label: `WhatsApp · ${WHATSAPP_DISPLAY}`, shortLabel: "WhatsApp", href: WHATSAPP_URL, external: true },
+    { label: "Telegram", shortLabel: "Telegram", href: "#contact", external: false },
+    { label: "Instagram", shortLabel: "Instagram", href: "#contact", external: false },
+    { label: "Behance", shortLabel: "Behance", href: "#contact", external: false },
   ],
+  introLead:
+    "Я графический дизайнер, специализируюсь на создании визуальных концепций, брендинге и разработке фирменного стиля. В своей работе объединяю эстетику, функциональность и внимание к деталям.",
+  aboutLead:
+    "В дизайне я ценю выразительность, продуманность и внимание к деталям. Моя цель: создавать визуальные решения, которые не только привлекают внимание, но и передают характер, идею и индивидуальность бренда.",
   portrait: {
     src: "/images/dina-portrait.jpg",
     width: 572,
     height: 1000,
     alt: "Дина Шаймергенова, графический дизайнер",
   },
-  about: {
-    heading: "Дина Шаймергенова",
-    status: "Начинающий графический дизайнер",
-    education: {
-      institution: "Колледж искусств им. Акана Серэ",
-      major: "Дизайн интерьера",
-      graduationYear: "2025",
-      additional: "Дополнительное обучение: графический дизайн",
-    },
-    paragraphs: [
-      "Моё образование в сфере дизайна интерьера сформировало основу понимания композиции, цвета, формы и пространства. Позже я расширила свои интересы, обратившись к графическому дизайну и визуальной коммуникации.",
-      "Мне нравится исследовать разные визуальные направления, работать с референсами, экспериментировать с графикой и типографикой, искать индивидуальный характер каждого проекта.",
-      "В своей работе я стремлюсь объединять выразительность, продуманность и функциональность.",
-    ],
+  diploma: {
+    src: "/images/dina-diploma.jpg",
+    width: 1024,
+    height: 746,
+    alt: "Диплом Компьютерной Академии ШАГ по курсу Графический дизайн (XXY-309457)",
+    academy: "Компьютерная Академия ШАГ",
+    number: "Диплом XXY-309457",
+    course: "Курс «Графический дизайн» (13.10.2025 - 04.11.2026)",
+    grade: "Оценка экзаменационной комиссии: ОТЛИЧНО",
+    cityYear: "Астана, 2026",
+    college: "Колледж искусств им. Акана Серэ · Специальность «Дизайн интерьера», выпуск 2025",
   },
+  aboutRows: [
+    {
+      heading: "От интерьера к графике.",
+      paragraphs: [
+        "Моё образование в сфере дизайна интерьера сформировало прочную основу понимания композиции, цвета, формы и пространства. В дальнейшем я расширила свою специализацию, обратившись к графическому дизайну и визуальной коммуникации.",
+      ],
+    },
+    {
+      heading: "Эстетика и характер.",
+      paragraphs: [
+        "В своей работе я стремлюсь объединять эстетику и функциональность, уделяя особое внимание деталям, типографике, цветовым сочетаниям и целостности визуального образа. Мне близок поиск нестандартных решений, эксперименты с графическими элементами и создание индивидуального стиля, отражающего характер каждого проекта.",
+      ],
+    },
+    {
+      heading: "Дипломный проект ALTER.",
+      paragraphs: [
+        "В рамках дипломного проекта я разработала фирменный стиль бренда одежды ALTER, охватив основные этапы создания айдентики: от формирования концепции и разработки логотипа до создания фирменных носителей и демонстрации визуальной системы в применении.",
+      ],
+    },
+    {
+      heading: "Направления и фокус.",
+      paragraphs: [
+        "Мне интересны брендинг, редакционный и рекламный дизайн, дизайн упаковки и другие направления визуальной коммуникации. В каждом проекте важно создать цельный визуальный язык, который естественно работает на всех носителях: от логотипа и полиграфии до упаковки, мерча и пространства.",
+      ],
+    },
+  ],
+  educationSummary: [
+    "Колледж искусств им. Акана Серэ: дизайн интерьера (2025)",
+    "Компьютерная Академия ШАГ: графический дизайн, диплом с оценкой «Отлично» (2026)",
+    "Дипломный проект: бренд одежды ALTER (2026)",
+  ],
   teamIntro:
-    "Я начинающий специалист, готовый включаться в реальные проектные задачи, бережно работать с обратной связью и последовательно расти внутри сильной дизайн-команды.",
+    "Я начинающий графический дизайнер, открытый к реальным задачам, обратной связи и росту внутри сильной дизайн-команды.",
   teamCapabilities: [
     {
       number: "01",
@@ -247,9 +233,9 @@ export const PROJECTS: BrandProject[] = [
     theme: {
       bg: "#171717",
       surface: "#202022",
-      ink: "#F4F2EC",
+      ink: "#F5F5F5",
       accent: "#A5B62C",
-      accentInk: "#141416",
+      accentInk: "#131313",
     },
     cover: {
       src: "/images/alter-logo.jpg",
@@ -501,11 +487,11 @@ export const PROJECTS: BrandProject[] = [
       "Форма бариста и интерьер",
     ],
     theme: {
-      bg: "#261910",
-      surface: "#342318",
+      bg: "#23170F",
+      surface: "#312116",
       ink: "#F7F3EC",
       accent: "#D5B17E",
-      accentInk: "#261910",
+      accentInk: "#23170F",
     },
     cover: {
       src: "/images/aroma-pouches.jpg",
@@ -667,11 +653,11 @@ export const PROJECTS: BrandProject[] = [
       "Напольные торговые стойки",
     ],
     theme: {
-      bg: "#1E1F1D",
-      surface: "#292B27",
-      ink: "#F4F2EC",
+      bg: "#1B1C1A",
+      surface: "#262824",
+      ink: "#F5F5F5",
       accent: "#A4D409",
-      accentInk: "#141416",
+      accentInk: "#131313",
     },
     cover: {
       src: "/images/dravix-display-box.jpg",
@@ -779,9 +765,9 @@ export const PROJECTS: BrandProject[] = [
       "Спортивный костюм",
     ],
     theme: {
-      bg: "#1A1E33",
-      surface: "#242A45",
-      ink: "#F4F2EC",
+      bg: "#181C30",
+      surface: "#232842",
+      ink: "#F5F5F5",
       accent: "#E36B52",
       accentInk: "#FFFFFF",
     },
@@ -901,9 +887,9 @@ export const PROJECTS: BrandProject[] = [
     theme: {
       bg: "#161618",
       surface: "#212125",
-      ink: "#F4F2EC",
+      ink: "#F5F5F5",
       accent: "#C4C7CE",
-      accentInk: "#141416",
+      accentInk: "#131313",
     },
     cover: {
       src: "/images/typomania-full.jpg",
@@ -997,6 +983,7 @@ export const PROJECTS: BrandProject[] = [
   },
 ];
 
+// 5 posters — Black Opium & DRAVIX Gummies removed, AROMA Menu lives inside AROMA case study
 export const POSTERS: PosterItem[] = [
   {
     id: "poster-typomania",
@@ -1009,7 +996,6 @@ export const POSTERS: PosterItem[] = [
     src: "/images/poster-typomania-1.jpg",
     width: 668,
     height: 1400,
-    span: "tall",
   },
   {
     id: "poster-design",
@@ -1022,7 +1008,6 @@ export const POSTERS: PosterItem[] = [
     src: "/images/poster-design.jpg",
     width: 1007,
     height: 1500,
-    span: "featured",
   },
   {
     id: "poster-innovations",
@@ -1035,24 +1020,10 @@ export const POSTERS: PosterItem[] = [
     src: "/images/poster-innovations.jpg",
     width: 1010,
     height: 1500,
-    span: "standard",
-  },
-  {
-    id: "poster-black-opium",
-    number: "04",
-    title: "BLACK OPIUM",
-    category: "Рекламный плакат",
-    year: "2026",
-    description:
-      "Контрастный рекламный постер аромата с декоративной серебряной рамой, дымовой пластикой и акцидентной надписью.",
-    src: "/images/poster-black-opium.jpg",
-    width: 1061,
-    height: 1500,
-    span: "offset",
   },
   {
     id: "poster-rock-night",
-    number: "05",
+    number: "04",
     title: "ROCK NIGHT",
     category: "Концертная афиша",
     year: "2026",
@@ -1061,11 +1032,10 @@ export const POSTERS: PosterItem[] = [
     src: "/images/poster-rock-night.jpg",
     width: 1010,
     height: 1500,
-    span: "featured",
   },
   {
     id: "poster-marshall",
-    number: "06",
+    number: "05",
     title: "MARSHALL AUDIO",
     category: "Рекламная графика",
     year: "2026",
@@ -1074,8 +1044,20 @@ export const POSTERS: PosterItem[] = [
     src: "/images/poster-headphones.jpg",
     width: 1005,
     height: 1500,
-    span: "standard",
   },
+];
+
+// Clean Hero & Footer cursor trail — no Black Opium, no DRAVIX Gummies
+export const TRAIL_IMAGES: string[] = [
+  "/images/poster-innovations.jpg",
+  "/images/poster-typomania-1.jpg",
+  "/images/poster-design.jpg",
+  "/images/poster-rock-night.jpg",
+  "/images/poster-typomania-2.jpg",
+  "/images/poster-headphones.jpg",
+  "/images/alter-tags.jpg",
+  "/images/aroma-cups.jpg",
+  "/images/vesora-sneaker.jpg",
 ];
 
 export function getProjectBySlug(slug: string): BrandProject | undefined {

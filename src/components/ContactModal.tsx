@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/data/portfolio";
 import { RollButton } from "./RollButton";
 
 interface ContactModalProps {
@@ -9,9 +10,7 @@ interface ContactModalProps {
 
 export function ContactModal({ onClose }: ContactModalProps) {
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -23,8 +22,15 @@ export function ContactModal({ onClose }: ContactModalProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !contact.trim()) return;
-    setSubmitted(true);
+    const parts = ["Здравствуйте, Дина!"];
+    if (name.trim()) parts.push(`Меня зовут ${name.trim()}.`);
+    if (message.trim()) parts.push(message.trim());
+    else parts.push("Хочу обсудить проект.");
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      parts.join(" ")
+    )}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -32,7 +38,7 @@ export function ContactModal({ onClose }: ContactModalProps) {
       className="contact-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Обсудить проект с Диной Шаймергеновой"
+      aria-label="Связаться с Диной Шаймергеновой"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -62,57 +68,47 @@ export function ContactModal({ onClose }: ContactModalProps) {
           </button>
         </div>
 
-        {submitted ? (
-          <div className="contact-status">
-            Спасибо, {name}! Запрос сохранён в брифе. Дина свяжется с вами по контакту{" "}
-            <strong>{contact}</strong>.
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="wa-direct-bar"
+        >
+          <span>Написать напрямую в WhatsApp</span>
+          <strong>{WHATSAPP_DISPLAY} ↗</strong>
+        </a>
+
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="contact-field">
+            <label htmlFor="c-name">Ваше имя</label>
+            <input
+              id="c-name"
+              type="text"
+              placeholder="Как к вам обращаться"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
           </div>
-        ) : (
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="contact-field">
-              <label htmlFor="c-name">Имя</label>
-              <input
-                id="c-name"
-                type="text"
-                required
-                placeholder="Как к вам обращаться"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
 
-            <div className="contact-field">
-              <label htmlFor="c-contact">Telegram или Email</label>
-              <input
-                id="c-contact"
-                type="text"
-                required
-                placeholder="@username или email@example.com"
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-              />
-            </div>
+          <div className="contact-field">
+            <label htmlFor="c-msg">О проекте</label>
+            <textarea
+              id="c-msg"
+              placeholder="Расскажите о задаче, сроках и носителях (айдентика, упаковка, плакаты, мерч...)"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+            />
+          </div>
 
-            <div className="contact-field">
-              <label htmlFor="c-msg">О проекте</label>
-              <textarea
-                id="c-msg"
-                placeholder="Расскажите о задаче, сроках и носителях (айдентика, упаковка, мерч...)"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-              />
-            </div>
-
-            <div className="contact-actions">
-              <span className="contact-sub">Дина Шаймергенова · 2026</span>
-              <RollButton
-                type="submit"
-                label="Отправить бриф"
-                className="lime"
-              />
-            </div>
-          </form>
-        )}
+          <div className="contact-actions">
+            <span className="contact-sub">Откроется чат WhatsApp</span>
+            <RollButton
+              type="submit"
+              label="Отправить в WhatsApp ↗"
+              className="lime"
+            />
+          </div>
+        </form>
       </div>
     </div>
   );
