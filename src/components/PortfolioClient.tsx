@@ -8,21 +8,35 @@ import {
   AlterStarSigil,
   ChromeStarBadge,
   CyberSigilOrb,
+  HeroPortfolioWordmark,
+  LiquidChromeBackdrop,
   NeoTribalWing,
   PortraitAuraVector,
   TeamGlyph,
   VectorSectionDivider,
+  WireframeMeshDivider,
 } from "./NeoVectors";
+import { IntroSplash } from "./IntroSplash";
+import { LanyardCard } from "./LanyardCard";
+import { TypingRole } from "./TypingRole";
 import { SiteHeader } from "./SiteHeader";
+import { ContactSection } from "./ContactSection";
 import { SiteFooter } from "./SiteFooter";
 import { RollButton } from "./RollButton";
 import { Lightbox, type LightboxImageItem } from "./Lightbox";
 import { ContactModal } from "./ContactModal";
 
+type ShowcaseTab = "projects" | "posters" | "stack";
+
 export function PortfolioClient() {
   const lenisRef = useRef<Lenis | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
-  const [posterLightboxIdx, setPosterLightboxIdx] = useState<number | null>(null);
+  const [posterLightboxIdx, setPosterLightboxIdx] = useState<number | null>(
+    null
+  );
+  const [showcaseTab, setShowcaseTab] = useState<ShowcaseTab>("projects");
+  const [activeSection, setActiveSection] = useState("top");
+  const [showFloatingTop, setShowFloatingTop] = useState(false);
 
   const posterLightboxItems: LightboxImageItem[] = useMemo(
     () =>
@@ -36,7 +50,6 @@ export function PortfolioClient() {
     []
   );
 
-  // Smooth scroll with Lenis
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -64,7 +77,6 @@ export function PortfolioClient() {
     };
   }, []);
 
-  // Pause Lenis while a modal is open
   useEffect(() => {
     if (contactOpen || posterLightboxIdx !== null) {
       document.body.classList.add("modal-open");
@@ -78,9 +90,10 @@ export function PortfolioClient() {
     };
   }, [contactOpen, posterLightboxIdx]);
 
-  // Scroll-reveal observer
   useEffect(() => {
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const nodes = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal]:not(.in)")
+    );
     if (nodes.length === 0) return;
 
     const io = new IntersectionObserver(
@@ -92,17 +105,47 @@ export function PortfolioClient() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
     );
 
     nodes.forEach((n) => io.observe(n));
     return () => io.disconnect();
+  }, [showcaseTab]);
+
+  useEffect(() => {
+    const sectionIds = [
+      "top",
+      "about",
+      "works",
+      "posters",
+      "directions",
+      "contact",
+    ];
+    const onScroll = () => {
+      const y = window.scrollY;
+      setShowFloatingTop(y > 540);
+
+      let current = "top";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 160) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const scrollToTarget = useCallback((selector: string) => {
     if (selector === "#top") {
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { duration: 1.3 });
+        lenisRef.current.scrollTo(0, { duration: 1.25 });
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -111,7 +154,7 @@ export function PortfolioClient() {
     const target = document.querySelector<HTMLElement>(selector);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.3, offset: -64 });
+      lenisRef.current.scrollTo(target, { duration: 1.25, offset: -68 });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -119,43 +162,80 @@ export function PortfolioClient() {
 
   return (
     <div id="top">
+      <IntroSplash />
+
       <SiteHeader
         isHome
+        activeSection={activeSection}
         onNavigateHash={scrollToTarget}
         onOpenContact={() => setContactOpen(true)}
       />
 
       <main>
-        {/* =======================================================
-            HERO — ALTERNATIVE VECTOR EDITORIAL OPENING
-            ======================================================= */}
-        <section className="hero">
+        <section className="hero-cover">
+          <LiquidChromeBackdrop className="hero-chrome-waves" />
           <CyberSigilOrb className="hero-orb spin-slow" />
 
-          <div className="wrap hero-inner">
-            <div className="hero-eyebrow">
-              <span className="eyebrow-pill eyebrow-pill-accent">
-                <ChromeStarBadge width={18} height={18} />
-                <span>{SITE_META.role}</span>
-              </span>
-              <div className="hero-meta-right">
-                <span>PORTFOLIO 2026</span>
-                <span>·</span>
-                <span>VISUAL COMMUNICATION</span>
+          <div className="wrap hero-cover-inner">
+            <div className="cover-category-bar" aria-label="Основные направления">
+              {SITE_META.heroCategories.map((cat) =>
+                cat.href.startsWith("#") ? (
+                  <a
+                    key={cat.label}
+                    href={cat.href}
+                    className="cover-cat-pill"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToTarget(cat.href);
+                    }}
+                  >
+                    <span>{cat.label}</span>
+                  </a>
+                ) : (
+                  <Link
+                    key={cat.label}
+                    href={cat.href}
+                    className="cover-cat-pill"
+                  >
+                    <span>{cat.label}</span>
+                  </Link>
+                )
+              )}
+            </div>
+
+            <div className="hero-wordmark-stage">
+              <HeroPortfolioWordmark className="hero-portfolio-svg" />
+
+              <div className="hero-identity-center">
+                <h1 className="hero-tracked-name">
+                  ШАЙМЕРГЕНОВА <span>ДИНА</span>
+                </h1>
+                <div className="hero-caliper-wrap">
+                  <span className="hero-tracked-role">
+                    ГРАФИЧЕСКИЙ ДИЗАЙНЕР
+                  </span>
+                  <div className="hero-lime-caliper" aria-hidden="true">
+                    <span className="caliper-cap" />
+                    <span className="caliper-line" />
+                    <span className="caliper-cap" />
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="hero-title-block">
-              <div className="hero-name-row">
-                <h1 className="hero-display-first">{SITE_META.firstName}</h1>
-                <AlterStarSigil className="hero-star-inline float-gentle" />
-                <span className="hero-serif-tag">Graphic Designer</span>
-              </div>
-              <p className="hero-display-last">{SITE_META.lastName}</p>
-            </div>
+            <div className="hero-interactive-grid">
+              <div className="hero-copy-panel">
+                <div className="hero-status-row">
+                  <span className="hero-live-badge">
+                    <span className="hero-live-dot" aria-hidden="true" />
+                    <span>ОТКРЫТА К ПРОЕКТАМ И СТАЖИРОВКАМ</span>
+                  </span>
+                  <span className="hero-typing-pill">
+                    <ChromeStarBadge width={15} height={15} />
+                    <TypingRole phrases={SITE_META.typingRoles} />
+                  </span>
+                </div>
 
-            <div className="hero-grid">
-              <div className="hero-copy-col">
                 <div className="hero-intro">
                   {SITE_META.heroIntro.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
@@ -164,69 +244,67 @@ export function PortfolioClient() {
 
                 <div className="hero-cta-row">
                   <RollButton
-                    label={`${SITE_META.worksCtaLabel} ↓`}
+                    label={SITE_META.worksCtaLabel}
                     className="lime"
                     onClick={() => scrollToTarget("#works")}
                   />
                   <RollButton
                     label="Обо мне"
-                    className="outline"
+                    className="charcoal"
                     onClick={() => scrollToTarget("#about")}
+                  />
+                  <RollButton
+                    label="Написать"
+                    className="outline"
+                    onClick={() => scrollToTarget("#contact")}
                   />
                 </div>
 
-                <div className="hero-wing-strip">
-                  <NeoTribalWing className="hero-wing-svg" />
-                  <div className="hero-tags">
-                    <span className="tag-chip">Айдентика</span>
-                    <span className="tag-chip">Упаковка</span>
-                    <span className="tag-chip">Типографика</span>
-                    <span className="tag-chip">Плакаты</span>
-                  </div>
+                <div className="hero-fragments-strip">
+                  {SITE_META.heroFragments.map((frag) => {
+                    const inner = (
+                      <>
+                        <img src={frag.src} alt={frag.alt} loading="eager" />
+                        <span className="hero-frag-label">{frag.label}</span>
+                      </>
+                    );
+
+                    return frag.href.startsWith("#") ? (
+                      <a
+                        key={frag.label}
+                        href={frag.href}
+                        className="hero-frag-tile"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToTarget(frag.href);
+                        }}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <Link
+                        key={frag.label}
+                        href={frag.href}
+                        className="hero-frag-tile"
+                      >
+                        {inner}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Fragments of original portfolio works */}
-              <div className="hero-collage">
-                {SITE_META.heroFragments.map((frag, idx) => {
-                  const className = `fragment-card fragment-card-${idx + 1}`;
-                  const content = (
-                    <>
-                      <img src={frag.src} alt={frag.alt} loading="eager" />
-                      <span className="fragment-stamp">{frag.label}</span>
-                    </>
-                  );
-
-                  return frag.href.startsWith("#") ? (
-                    <a
-                      key={frag.label}
-                      href={frag.href}
-                      className={className}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollToTarget(frag.href);
-                      }}
-                    >
-                      {content}
-                    </a>
-                  ) : (
-                    <Link key={frag.label} href={frag.href} className={className}>
-                      {content}
-                    </Link>
-                  );
-                })}
+              <div className="hero-lanyard-col">
+                <LanyardCard />
               </div>
             </div>
           </div>
+
+          <div className="hero-bottom-mesh" aria-hidden="true">
+            <WireframeMeshDivider withLimeRule />
+          </div>
         </section>
 
-        <div className="divider-band on-milk">
-          <VectorSectionDivider className="divider-svg" />
-        </div>
-
-        {/* =======================================================
-            SECTION 01: WORKS — 5 CONSOLIDATED BRAND PROJECTS
-            ======================================================= */}
         <section id="works" className="works-section">
           <div className="wrap">
             <div className="sec-head" data-reveal>
@@ -237,119 +315,203 @@ export function PortfolioClient() {
                 </div>
                 <div className="sec-title-row">
                   <h2 className="sec-title">Работы</h2>
-                  <span className="sec-serif-sub">Selected Works</span>
+                  <span className="sec-serif-sub">Portfolio Showcase</span>
                 </div>
               </div>
               <p className="sec-note">
-                Пять цельных проектов: от дипломной айдентики бренда одежды ALTER и
-                кофейни AROMA до упаковки DRAVIX, спортивного стиля VESORA и
-                фестивальной графики TYPOMANIA.
+                Пять цельных брендинговых и графических кейсов, а также быстрый
+                переход к плакатам и инструментам работы.
               </p>
             </div>
 
-            <div className="works-grid">
-              {PROJECTS.map((project) => (
-                <Link
-                  key={project.slug}
-                  href={`/projects/${project.slug}`}
-                  className={`project-card ${project.featured ? "is-featured" : ""}`}
-                  style={
-                    {
-                      "--card-accent": project.theme.accent,
-                      "--card-accent-ink": project.theme.accentInk,
-                    } as React.CSSProperties
-                  }
-                  data-reveal
-                >
-                  <div className="project-visual-col">
-                    <div className="project-cover-wrap">
-                      <img
-                        src={project.cover.src}
-                        alt={project.cover.alt}
-                        loading={project.featured ? "eager" : "lazy"}
-                      />
-                      <span className="project-index-badge">
-                        PROJECT {project.number}
-                      </span>
-                      {project.featured && (
-                        <span className="project-featured-badge">
-                          ДИПЛОМНЫЙ КЕЙС
+            <div
+              className="showcase-tabs"
+              role="tablist"
+              aria-label="Разделы портфолио"
+              data-reveal
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={showcaseTab === "projects"}
+                className={`showcase-tab ${showcaseTab === "projects" ? "is-active" : ""}`}
+                onClick={() => setShowcaseTab("projects")}
+              >
+                <span className="tab-dot" aria-hidden="true" />
+                <span>Проекты</span>
+                <span className="tab-count">05</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={showcaseTab === "posters"}
+                className={`showcase-tab ${showcaseTab === "posters" ? "is-active" : ""}`}
+                onClick={() => setShowcaseTab("posters")}
+              >
+                <span className="tab-dot" aria-hidden="true" />
+                <span>Плакаты</span>
+                <span className="tab-count">06</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={showcaseTab === "stack"}
+                className={`showcase-tab ${showcaseTab === "stack" ? "is-active" : ""}`}
+                onClick={() => setShowcaseTab("stack")}
+              >
+                <span className="tab-dot" aria-hidden="true" />
+                <span>Инструменты и навыки</span>
+                <span className="tab-count">10</span>
+              </button>
+            </div>
+
+            {showcaseTab === "projects" && (
+              <div className="works-grid" role="tabpanel">
+                {PROJECTS.map((project) => (
+                  <Link
+                    key={project.slug}
+                    href={`/projects/${project.slug}`}
+                    className={`project-card ${project.featured ? "is-featured" : ""}`}
+                    style={
+                      {
+                        "--card-accent": project.theme.accent,
+                        "--card-accent-ink": project.theme.accentInk,
+                      } as React.CSSProperties
+                    }
+                    data-reveal
+                  >
+                    <div className="project-visual-col">
+                      <div className="project-cover-wrap">
+                        <img
+                          src={project.cover.src}
+                          alt={project.cover.alt}
+                          loading={project.featured ? "eager" : "lazy"}
+                        />
+                        <span className="project-index-badge">
+                          PROJECT {project.number}
                         </span>
+                        {project.featured && (
+                          <span className="project-featured-badge">
+                            ДИПЛОМНЫЙ КЕЙС
+                          </span>
+                        )}
+                      </div>
+
+                      {project.previewGallery.length > 0 && (
+                        <div
+                          className="project-thumbs"
+                          style={{
+                            gridTemplateColumns: `repeat(${project.previewGallery.length}, minmax(0, 1fr))`,
+                          }}
+                        >
+                          {project.previewGallery.map((thumb) => (
+                            <div key={thumb.src} className="project-thumb">
+                              <img
+                                src={thumb.src}
+                                alt={thumb.alt}
+                                loading="lazy"
+                              />
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </div>
 
-                    {project.previewGallery.length > 0 && (
-                      <div
-                        className="project-thumbs"
-                        style={{
-                          gridTemplateColumns: `repeat(${project.previewGallery.length}, minmax(0, 1fr))`,
-                        }}
-                      >
-                        {project.previewGallery.map((thumb) => (
-                          <div key={thumb.src} className="project-thumb">
-                            <img
-                              src={thumb.src}
-                              alt={thumb.alt}
-                              loading="lazy"
+                    <div className="project-body">
+                      <div>
+                        <div className="project-meta-top">
+                          <span>{project.category}</span>
+                          <span>{project.year}</span>
+                        </div>
+
+                        <h3 className="project-card-title">
+                          {project.displayTitle}
+                        </h3>
+
+                        <p className="project-summary">{project.summary}</p>
+
+                        <div className="project-deliverables">
+                          {project.deliverables.map((item) => (
+                            <span key={item} className="deliverable-pill">
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="project-card-footer">
+                        <div
+                          className="palette-dots"
+                          aria-label="Палитра проекта"
+                        >
+                          {project.palette.map((c) => (
+                            <span
+                              key={c.hex}
+                              className="palette-dot"
+                              title={`${c.name} (${c.hex})`}
+                              style={{ backgroundColor: c.hex }}
                             />
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                          ))}
+                        </div>
 
-                  <div className="project-body">
-                    <div>
-                      <div className="project-meta-top">
-                        <span>{project.category}</span>
-                        <span>{project.year}</span>
-                      </div>
-
-                      <h3 className="project-card-title">
-                        {project.displayTitle}
-                      </h3>
-
-                      <p className="project-summary">{project.summary}</p>
-
-                      <div className="project-deliverables">
-                        {project.deliverables.map((item) => (
-                          <span key={item} className="deliverable-pill">
-                            {item}
-                          </span>
-                        ))}
+                        <span className="open-case-cta">
+                          <span>Открыть кейс</span>
+                        </span>
                       </div>
                     </div>
+                  </Link>
+                ))}
+              </div>
+            )}
 
-                    <div className="project-card-footer">
-                      <div
-                        className="palette-dots"
-                        aria-label="Палитра проекта"
-                      >
-                        {project.palette.map((c) => (
-                          <span
-                            key={c.hex}
-                            className="palette-dot"
-                            title={`${c.name} (${c.hex})`}
-                            style={{ backgroundColor: c.hex }}
-                          />
-                        ))}
-                      </div>
-
-                      <span className="open-case-cta">
-                        <span>Открыть кейс</span>
-                        <span aria-hidden="true">→</span>
-                      </span>
+            {showcaseTab === "posters" && (
+              <div className="tab-posters-grid" role="tabpanel">
+                {POSTERS.map((poster, idx) => (
+                  <button
+                    key={poster.id}
+                    type="button"
+                    className="tab-poster-card"
+                    onClick={() => setPosterLightboxIdx(idx)}
+                  >
+                    <div
+                      className="tab-poster-media"
+                      style={{
+                        aspectRatio: `${poster.width} / ${poster.height}`,
+                      }}
+                    >
+                      <img src={poster.src} alt={poster.title} loading="lazy" />
+                      <span className="poster-zoom-chip">Увеличить</span>
                     </div>
+                    <div className="tab-poster-meta">
+                      <span className="tab-poster-num">{poster.number}</span>
+                      <span className="tab-poster-name">{poster.title}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {showcaseTab === "stack" && (
+              <div className="stack-grid" role="tabpanel">
+                {SITE_META.toolStack.map((tool) => (
+                  <div
+                    key={tool.name}
+                    className={`stack-card accent-${tool.accent}`}
+                  >
+                    <div className="stack-icon-box">
+                      <span>{tool.code}</span>
+                    </div>
+                    <div className="stack-name">{tool.name}</div>
+                    <div className="stack-cat">{tool.category}</div>
                   </div>
-                </Link>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
-        {/* =======================================================
-            SECTION 02: POSTER DESIGN — ASYMMETRIC EDITORIAL GALLERY
-            ======================================================= */}
         <section id="posters" className="posters-section">
           <div className="wrap">
             <div className="sec-head" data-reveal>
@@ -364,9 +526,8 @@ export function PortfolioClient() {
                 </div>
               </div>
               <p className="sec-note">
-                Эксперименты с композицией, типографикой и фактурой. Каждый плакат
-                представлен в оригинальных пропорциях: нажмите на любой, чтобы
-                рассмотреть в увеличенном виде.
+                Самостоятельная галерея плакатной графики: оригинальные
+                пропорции, нестандартная подача и увеличение с зумом по клику.
               </p>
             </div>
 
@@ -389,10 +550,12 @@ export function PortfolioClient() {
                 >
                   <div
                     className="poster-frame"
-                    style={{ aspectRatio: `${poster.width} / ${poster.height}` }}
+                    style={{
+                      aspectRatio: `${poster.width} / ${poster.height}`,
+                    }}
                   >
                     <img src={poster.src} alt={poster.title} loading="lazy" />
-                    <span className="poster-zoom-chip">Увеличить ↗</span>
+                    <span className="poster-zoom-chip">Увеличить</span>
                   </div>
                   <div className="poster-caption">
                     <div className="poster-title-group">
@@ -407,9 +570,10 @@ export function PortfolioClient() {
           </div>
         </section>
 
-        {/* =======================================================
-            SECTION 03: ABOUT ME — PORTRAIT, EDUCATION & PHILOSOPHY
-            ======================================================= */}
+        <div className="divider-band on-milk">
+          <VectorSectionDivider className="divider-svg" />
+        </div>
+
         <section id="about" className="about-section">
           <div className="wrap">
             <div className="sec-head" data-reveal>
@@ -470,36 +634,83 @@ export function PortfolioClient() {
                   ))}
                 </div>
 
-                <div id="services" className="directions-block">
-                  <span className="directions-title">
-                    НАПРАВЛЕНИЯ ИНТЕРЕСОВ
-                  </span>
-                  <div className="directions-chips">
-                    {SITE_META.services.map((service) => (
-                      <span key={service} className="direction-chip">
-                        {service}
-                      </span>
-                    ))}
-                  </div>
+                <div className="about-actions-row">
+                  <RollButton
+                    label="Смотреть проекты"
+                    className="charcoal"
+                    onClick={() => scrollToTarget("#works")}
+                  />
+                  <RollButton
+                    label="Связаться со мной"
+                    className="outline"
+                    onClick={() => scrollToTarget("#contact")}
+                  />
                 </div>
               </div>
+            </div>
+
+            <div className="about-stats-grid" data-reveal>
+              <button
+                type="button"
+                className="about-stat-card"
+                onClick={() => {
+                  setShowcaseTab("projects");
+                  scrollToTarget("#works");
+                }}
+              >
+                <div className="stat-top">
+                  <span className="stat-badge">PROJECTS</span>
+                  <span className="stat-num">05</span>
+                </div>
+                <div className="stat-title">Цельных бренд-кейсов</div>
+                <div className="stat-sub">
+                  ALTER, AROMA, DRAVIX, VESORA, TYPOMANIA
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className="about-stat-card"
+                onClick={() => scrollToTarget("#posters")}
+              >
+                <div className="stat-top">
+                  <span className="stat-badge">POSTERS</span>
+                  <span className="stat-num">06</span>
+                </div>
+                <div className="stat-title">Плакатных работ</div>
+                <div className="stat-sub">
+                  Типографика, фестивали, афиши и реклама
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className="about-stat-card"
+                onClick={() => scrollToTarget("#directions")}
+              >
+                <div className="stat-top">
+                  <span className="stat-badge">EDUCATION</span>
+                  <span className="stat-num">2025</span>
+                </div>
+                <div className="stat-title">Колледж искусств им. Акана Серэ</div>
+                <div className="stat-sub">
+                  Дизайн интерьера + графический дизайн
+                </div>
+              </button>
             </div>
           </div>
         </section>
 
-        {/* =======================================================
-            SECTION 04: WHAT I CAN BRING TO YOUR TEAM (9 BLOCKS)
-            ======================================================= */}
-        <section id="team" className="team-section">
+        <section id="directions" className="team-section">
           <div className="wrap">
             <div className="sec-head" data-reveal>
               <div>
                 <div className="sec-kicker" style={{ color: "var(--lime)" }}>
                   <AlterStarSigil width={16} height={18} />
-                  <span>04 · Полезность для команды</span>
+                  <span>04 · Направления и полезность для команды</span>
                 </div>
                 <div className="sec-title-row">
-                  <h2 className="sec-title">Чем я полезна команде</h2>
+                  <h2 className="sec-title">Направления и задачи</h2>
                   <span className="sec-serif-sub">
                     What I Can Bring to Your Team
                   </span>
@@ -508,7 +719,20 @@ export function PortfolioClient() {
               <p className="sec-note">{SITE_META.teamIntro}</p>
             </div>
 
-            <div className="team-grid">
+            <div className="directions-ribbon" data-reveal>
+              {SITE_META.services.map((service) => (
+                <span key={service} className="direction-pill-dark">
+                  <ChromeStarBadge width={12} height={12} />
+                  <span>{service}</span>
+                </span>
+              ))}
+            </div>
+
+            <div className="team-wing-row" data-reveal>
+              <NeoTribalWing chrome className="team-wing-svg" />
+            </div>
+
+            <div id="team" className="team-grid">
               {SITE_META.teamCapabilities.map((cap, idx) => (
                 <div
                   key={cap.number}
@@ -526,12 +750,20 @@ export function PortfolioClient() {
             </div>
           </div>
         </section>
+
+        <ContactSection onOpenContactModal={() => setContactOpen(true)} />
       </main>
 
-      <SiteFooter
-        onOpenContact={() => setContactOpen(true)}
-        onScrollTop={() => scrollToTarget("#top")}
-      />
+      <SiteFooter onScrollTop={() => scrollToTarget("#top")} />
+
+      <button
+        type="button"
+        className={`floating-top-btn ${showFloatingTop ? "is-visible" : ""}`}
+        aria-label="Вернуться наверх"
+        onClick={() => scrollToTarget("#top")}
+      >
+        <span>Наверх</span>
+      </button>
 
       {posterLightboxIdx !== null && (
         <Lightbox

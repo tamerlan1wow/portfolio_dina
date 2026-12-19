@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   Golos_Text,
+  Montserrat,
   Sofia_Sans_Extra_Condensed,
   Unbounded,
 } from "next/font/google";
@@ -9,23 +10,30 @@ import "./globals.css";
 
 const unbounded = Unbounded({
   subsets: ["latin", "cyrillic"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800", "900"],
   display: "swap",
   variable: "--font-display",
 });
 
 const sofiaCondensed = Sofia_Sans_Extra_Condensed({
   subsets: ["latin", "cyrillic"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
   variable: "--font-condensed",
 });
 
 const golos = Golos_Text({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-body",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin", "cyrillic"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-tracked",
 });
 
 const cormorant = Cormorant_Garamond({
@@ -43,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F2EC",
+  themeColor: "#D6D8DC",
 };
 
 export default function RootLayout({
@@ -54,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${unbounded.variable} ${sofiaCondensed.variable} ${golos.variable} ${cormorant.variable}`}
+      className={`${unbounded.variable} ${sofiaCondensed.variable} ${golos.variable} ${montserrat.variable} ${cormorant.variable}`}
     >
       <body>{children}</body>
     </html>

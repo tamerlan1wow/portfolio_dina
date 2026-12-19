@@ -9,21 +9,24 @@ import { RollButton } from "./RollButton";
 interface SiteHeaderProps {
   dark?: boolean;
   isHome?: boolean;
+  activeSection?: string;
   onNavigateHash?: (selector: string) => void;
   onOpenContact: () => void;
 }
 
 const NAV_ITEMS = [
-  { label: "Работы", hash: "#works" },
-  { label: "Плакаты", hash: "#posters" },
-  { label: "Обо мне", hash: "#about" },
-  { label: "Команде", hash: "#team" },
-  { label: "Контакты", hash: "#contact" },
+  { id: "top", label: "Главная", hash: "#top" },
+  { id: "works", label: "Работы", hash: "#works" },
+  { id: "posters", label: "Плакаты", hash: "#posters" },
+  { id: "about", label: "Обо мне", hash: "#about" },
+  { id: "directions", label: "Направления", hash: "#directions" },
+  { id: "contact", label: "Контакты", hash: "#contact" },
 ];
 
 export function SiteHeader({
   dark = false,
   isHome = false,
+  activeSection = "top",
   onNavigateHash,
   onOpenContact,
 }: SiteHeaderProps) {
@@ -61,27 +64,37 @@ export function SiteHeader({
           )}
 
           <nav className="desktop-nav" aria-label="Основная навигация">
-            {NAV_ITEMS.map((item) =>
-              isHome ? (
+            {NAV_ITEMS.map((item) => {
+              const isActive = isHome && activeSection === item.id;
+              return isHome ? (
                 <a
                   key={item.hash}
                   href={item.hash}
-                  className="nav-link"
+                  className={`nav-link ${isActive ? "is-active" : ""}`}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={(e) => handleNavClick(e, item.hash)}
                 >
                   {item.label}
                 </a>
               ) : (
-                <Link key={item.hash} href={`/${item.hash}`} className="nav-link">
+                <Link
+                  key={item.hash}
+                  href={item.hash === "#top" ? "/" : `/${item.hash}`}
+                  className="nav-link"
+                >
                   {item.label}
                 </Link>
-              )
-            )}
+              );
+            })}
           </nav>
 
           <div className="header-actions">
             <div className="header-cta-desktop">
-              <RollButton label={SITE_META.ctaLabel} onClick={onOpenContact} />
+              <RollButton
+                label={SITE_META.ctaLabel}
+                className="lime"
+                onClick={onOpenContact}
+              />
             </div>
 
             <button
@@ -108,7 +121,13 @@ export function SiteHeader({
           aria-label="Закрыть меню"
           onClick={() => setMenuOpen(false)}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
             <path
               d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
               stroke="currentColor"
@@ -119,20 +138,12 @@ export function SiteHeader({
         </button>
 
         <nav className="m-drawer-nav" aria-label="Мобильное меню">
-          {isHome ? (
-            <a href="#top" onClick={(e) => handleNavClick(e, "#top")}>
-              Главная
-            </a>
-          ) : (
-            <Link href="/" onClick={() => setMenuOpen(false)}>
-              Главная
-            </Link>
-          )}
           {NAV_ITEMS.map((item) =>
             isHome ? (
               <a
                 key={item.hash}
                 href={item.hash}
+                className={activeSection === item.id ? "is-active" : ""}
                 onClick={(e) => handleNavClick(e, item.hash)}
               >
                 {item.label}
@@ -140,7 +151,7 @@ export function SiteHeader({
             ) : (
               <Link
                 key={item.hash}
-                href={`/${item.hash}`}
+                href={item.hash === "#top" ? "/" : `/${item.hash}`}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
@@ -155,10 +166,16 @@ export function SiteHeader({
               <a
                 key={s.label}
                 href={s.href}
+                target={s.href.startsWith("http") ? "_blank" : undefined}
+                rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 onClick={(e) => {
-                  e.preventDefault();
-                  setMenuOpen(false);
-                  onOpenContact();
+                  if (s.href === "#contact") {
+                    e.preventDefault();
+                    setMenuOpen(false);
+                    onOpenContact();
+                  } else {
+                    setMenuOpen(false);
+                  }
                 }}
               >
                 {s.label}

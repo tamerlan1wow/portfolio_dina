@@ -66,14 +66,45 @@ export interface TeamCapability {
   accent: "lime" | "cobalt" | "silver" | "violet";
 }
 
+export interface ToolSkillItem {
+  code: string;
+  name: string;
+  category: string;
+  accent: "lime" | "cobalt" | "silver" | "violet";
+}
+
 export const SITE_META = {
   fullName: "Дина Шаймергенова",
   firstName: "Дина",
   lastName: "Шаймергенова",
   role: "Начинающий графический дизайнер",
-  tagline: "Айдентика · Упаковка · Типографика · Плакаты · 2026",
+  tagline: "Айдентика · Упаковка · Полиграфия · Мерч · 2026",
   ctaLabel: "Обсудить проект",
   worksCtaLabel: "Смотреть работы",
+  heroCategories: [
+    { label: "АЙДЕНТИКА", href: "/projects/alter" },
+    { label: "УПАКОВКА", href: "/projects/dravix" },
+    { label: "ПОЛИГРАФИЯ", href: "#posters" },
+    { label: "МЕРЧ", href: "/projects/alter" },
+  ],
+  typingRoles: [
+    "Брендинг и фирменный стиль",
+    "Упаковка и POS-носители",
+    "Экспериментальная типографика",
+    "Плакатная и рекламная графика",
+  ],
+  toolStack: [
+    { code: "Ai", name: "Adobe Illustrator", category: "Вектор и знаки", accent: "lime" },
+    { code: "Ps", name: "Adobe Photoshop", category: "Коллаж и мокапы", accent: "cobalt" },
+    { code: "Id", name: "Adobe InDesign", category: "Полиграфия и меню", accent: "violet" },
+    { code: "Fg", name: "Figma", category: "Презентации и макеты", accent: "silver" },
+    { code: "ID", name: "Айдентика", category: "Фирменные системы", accent: "lime" },
+    { code: "PK", name: "Упаковка", category: "Шоубоксы и этикетки", accent: "cobalt" },
+    { code: "TY", name: "Типографика", category: "Акциденция и сетки", accent: "silver" },
+    { code: "PL", name: "Плакаты", category: "Афиши и key visual", accent: "violet" },
+    { code: "MR", name: "Мерч и носители", category: "Текстиль и принты", accent: "lime" },
+    { code: "MB", name: "Мудборды", category: "Визуальный ресёрч", accent: "cobalt" },
+  ] as ToolSkillItem[],
   heroIntro: [
     "Я графический дизайнер, интересующийся брендингом, айдентикой, упаковкой, редакционным и рекламным дизайном.",
     "Мне близки визуальные эксперименты, необычная типографика, композиция и поиск индивидуального характера каждого проекта.",

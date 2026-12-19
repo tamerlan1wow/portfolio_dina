@@ -2,60 +2,53 @@
 
 import { SITE_META } from "@/data/portfolio";
 import { FitText } from "./FitText";
-import { NeoTribalWing } from "./NeoVectors";
-import { RollButton } from "./RollButton";
+import { NeoTribalWing, WireframeMeshDivider } from "./NeoVectors";
 
 interface SiteFooterProps {
-  onOpenContact: () => void;
+  onOpenContact?: () => void;
   onScrollTop: () => void;
+  compact?: boolean;
 }
 
-export function SiteFooter({ onOpenContact, onScrollTop }: SiteFooterProps) {
+export function SiteFooter({
+  onOpenContact,
+  onScrollTop,
+  compact = false,
+}: SiteFooterProps) {
   return (
-    <footer id="contact" className="site-footer">
+    <footer className={`site-footer ${compact ? "is-compact" : ""}`}>
+      <div className="footer-mesh-strip" aria-hidden="true">
+        <WireframeMeshDivider withLimeRule={false} />
+      </div>
+
       <div className="wrap">
         <div className="footer-wing-center" data-reveal>
           <NeoTribalWing chrome className="footer-wing-svg" />
         </div>
 
-        <div className="footer-cta-panel">
-          <div data-reveal>
-            <h2 className="footer-headline">
-              Открыта к проектам, стажировкам и работе в дизайн-команде
-            </h2>
-            <p className="footer-sub">
-              Если вы ищете начинающего графического дизайнера с интересом к айдентике,
-              упаковке, плакатам и векторным экспериментам, напишите мне.
-            </p>
-          </div>
-
-          <div className="footer-contacts-col" data-reveal>
-            <div className="social-cards">
+        {compact && (
+          <div className="footer-compact-row">
+            <div className="footer-compact-links">
               {SITE_META.socials.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
-                  className="social-card"
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="connect-card"
                   onClick={(e) => {
-                    e.preventDefault();
-                    onOpenContact();
+                    if (s.href === "#contact" && onOpenContact) {
+                      e.preventDefault();
+                      onOpenContact();
+                    }
                   }}
                 >
                   <span>{s.label}</span>
-                  <span aria-hidden="true">↗</span>
                 </a>
               ))}
             </div>
-
-            <div>
-              <RollButton
-                label={SITE_META.ctaLabel}
-                className="lime"
-                onClick={onOpenContact}
-              />
-            </div>
           </div>
-        </div>
+        )}
 
         <FitText
           text={SITE_META.lastName}
@@ -75,7 +68,6 @@ export function SiteFooter({ onOpenContact, onScrollTop }: SiteFooterProps) {
             }}
           >
             <span>Наверх</span>
-            <span aria-hidden="true">↑</span>
           </a>
         </div>
       </div>
