@@ -335,13 +335,13 @@ export function TeamGlyph({
 }) {
   const paths = [
     <>
+      <path d="M4 20C10 10 30 10 36 20C30 30 10 30 4 20Z" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M20 8C21.2 15 24 18.8 31 20C24 21.2 21.2 25 20 32C18.8 25 16 21.2 9 20C16 18.8 18.8 15 20 8Z" fill="currentColor" />
+    </>,
+    <>
       <rect x="6" y="6" width="14" height="14" stroke="currentColor" strokeWidth="1.4" />
       <rect x="24" y="6" width="10" height="28" stroke="currentColor" strokeWidth="1.4" />
       <path d="M13 24C14 28.5 16 30 20 31C16 32 14 33.5 13 38C12 33.5 10 32 6 31C10 30 12 28.5 13 24Z" fill="currentColor" />
-    </>,
-    <>
-      <path d="M4 20C10 10 30 10 36 20C30 30 10 30 4 20Z" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M20 8C21.2 15 24 18.8 31 20C24 21.2 21.2 25 20 32C18.8 25 16 21.2 9 20C16 18.8 18.8 15 20 8Z" fill="currentColor" />
     </>,
     <>
       <path d="M20 4L34 20L20 36L6 20L20 4Z" stroke="currentColor" strokeWidth="1.4" />

@@ -782,12 +782,12 @@ export function PortfolioClient() {
           {/* Subheader separating Directions from Team Value */}
           <div className="team-subhead" data-reveal>
             <span className="team-subhead-label">
-              ЧЕМ Я ПОЛЕЗНА ДИЗАЙН-КОМАНДЕ
+              ЧТО Я МОГУ ДАТЬ КОМАНДЕ?
             </span>
-            <span className="team-subhead-count">09 ЗАДАЧ И КОМПЕТЕНЦИЙ</span>
+            <span className="team-subhead-count">04 КЛЮЧЕВЫХ КАЧЕСТВА</span>
           </div>
 
-          {/* 9 Bigger Stylish Neo-Tribal Capability Cards */}
+          {/* 4 Bold 2x2 Neo-Tribal Capability Cards */}
           <div className="team-grid">
             {SITE_META.teamCapabilities.map((cap, idx) => (
               <div

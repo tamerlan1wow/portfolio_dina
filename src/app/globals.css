@@ -1499,20 +1499,20 @@ img {
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 24px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 26px);
 }
 
 .team-card {
   position: relative;
-  min-height: 248px;
-  padding: clamp(26px, 2.6vw, 38px);
+  min-height: 256px;
+  padding: clamp(28px, 3vw, 42px);
   background: #111113;
   border: 1px solid rgba(255, 255, 255, 0.13);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 26px;
+  gap: 30px;
   transition:
     border-color 0.35s var(--ease),
     transform 0.4s var(--ease),
@@ -1609,16 +1609,17 @@ img {
 
 .team-card-title {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(16px, 1.32vw, 20px);
+  font-size: clamp(18px, 1.55vw, 24px);
   font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
 }
 
 .team-card-detail {
-  font-size: clamp(14px, 0.96vw, 15.5px);
-  line-height: 1.56;
-  color: rgba(255, 255, 255, 0.68);
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 44ch;
 }
 
 /* =====================================================================
