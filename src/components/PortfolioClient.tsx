@@ -270,7 +270,7 @@ export function PortfolioClient() {
                       rel="noopener noreferrer"
                       className="wa-link"
                     >
-                      {s.label} ↗
+                      {s.label}
                     </a>
                   ) : (
                     <a
@@ -338,7 +338,7 @@ export function PortfolioClient() {
             <div className="hero-spec-cluster">
               <p className="hero-spec-copy">{SITE_META.heroTaglineShort}</p>
               <RollButton
-                label="Смотреть проекты ↓"
+                label="Смотреть проекты"
                 className="lime"
                 onClick={() => scrollToTarget("#works")}
               />
@@ -451,7 +451,7 @@ export function PortfolioClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {s.shortLabel} ↗
+                  {s.shortLabel}
                 </a>
               ) : (
                 <a
@@ -585,7 +585,6 @@ export function PortfolioClient() {
 
                     <span className="open-case-cta">
                       <span>Открыть кейс</span>
-                      <span aria-hidden="true">→</span>
                     </span>
                   </div>
                 </div>
@@ -633,7 +632,7 @@ export function PortfolioClient() {
                   style={{ aspectRatio: `${poster.width} / ${poster.height}` }}
                 >
                   <img src={poster.src} alt={poster.title} loading="lazy" />
-                  <span className="poster-zoom-chip">Увеличить ↗</span>
+                  <span className="poster-zoom-chip">Увеличить</span>
                 </div>
                 <div className="poster-caption">
                   <div className="poster-title-group">
@@ -719,7 +718,7 @@ export function PortfolioClient() {
                     alt={SITE_META.diploma.alt}
                     loading="lazy"
                   />
-                  <span className="diploma-zoom-badge">Открыть диплом ↗</span>
+                  <span className="diploma-zoom-badge">Открыть диплом</span>
                 </div>
 
                 <div className="diploma-info">

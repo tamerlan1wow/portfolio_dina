@@ -93,7 +93,6 @@ export function ProjectCaseClient({
           <div className="wrap">
             <div className="case-back-row">
               <Link href="/#works" className="case-back-link">
-                <span aria-hidden="true">←</span>
                 <span>Все проекты</span>
               </Link>
               <span className="font-condensed" style={{ opacity: 0.72 }}>
@@ -246,7 +245,6 @@ export function ProjectCaseClient({
                             {item.caption && (
                               <figcaption className="case-figcaption">
                                 <span>{item.caption}</span>
-                                <span aria-hidden="true">↗</span>
                               </figcaption>
                             )}
                           </figure>
@@ -307,7 +305,7 @@ export function ProjectCaseClient({
                 className="case-nav-card"
               >
                 <span className="case-nav-dir">
-                  ← ПРЕДЫДУЩИЙ ПРОЕКТ · {prevProject.number}
+                  ПРЕДЫДУЩИЙ ПРОЕКТ · {prevProject.number}
                 </span>
                 <span className="case-nav-title">
                   {prevProject.displayTitle}
@@ -319,7 +317,7 @@ export function ProjectCaseClient({
                 className="case-nav-card is-right"
               >
                 <span className="case-nav-dir">
-                  СЛЕДУЮЩИЙ ПРОЕКТ · {nextProject.number} →
+                  СЛЕДУЮЩИЙ ПРОЕКТ · {nextProject.number}
                 </span>
                 <span className="case-nav-title">
                   {nextProject.displayTitle}

@@ -352,9 +352,8 @@ export function TeamGlyph({
       <circle cx="10" cy="10" r="2.2" fill="currentColor" opacity="0.6" />
     </>,
     <>
-      <path d="M6 32L32 6" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M14 6H34V26" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M10 14C11 18 13 20 17 21C13 22 11 24 10 28C9 24 7 22 3 21C7 20 9 18 10 14Z" fill="currentColor" />
+      <rect x="6" y="6" width="28" height="28" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M20 10C21.2 16 24 18.8 30 20C24 21.2 21.2 24 20 30C18.8 24 16 21.2 10 20C16 18.8 18.8 16 20 10Z" fill="currentColor" />
     </>,
     <>
       <path d="M6 9L19 12V32L6 29V9Z" stroke="currentColor" strokeWidth="1.4" />

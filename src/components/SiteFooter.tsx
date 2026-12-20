@@ -49,7 +49,7 @@ export function SiteFooter({ onOpenContact, onScrollTop }: SiteFooterProps) {
                     rel="noopener noreferrer"
                     className="wa-link"
                   >
-                    {s.label} ↗
+                    {s.label}
                   </a>
                 ) : (
                   <a
@@ -74,7 +74,7 @@ export function SiteFooter({ onOpenContact, onScrollTop }: SiteFooterProps) {
             className="footer-brief-link"
             onClick={onOpenContact}
           >
-            Или заполнить короткий бриф ↗
+            Или заполнить короткий бриф
           </button>
         </div>
       </div>
@@ -97,7 +97,7 @@ export function SiteFooter({ onOpenContact, onScrollTop }: SiteFooterProps) {
             onScrollTop();
           }}
         >
-          Наверх ↑
+          Наверх
         </a>
       </div>
     </footer>

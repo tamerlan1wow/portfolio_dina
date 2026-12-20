@@ -95,7 +95,7 @@ export function SiteHeader({ onOpenContact }: SiteHeaderProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {s.shortLabel} ↗
+                  {s.shortLabel}
                 </a>
               ) : (
                 <a

@@ -75,7 +75,7 @@ export function ContactModal({ onClose }: ContactModalProps) {
           className="wa-direct-bar"
         >
           <span>Написать напрямую в WhatsApp</span>
-          <strong>{WHATSAPP_DISPLAY} ↗</strong>
+          <strong>{WHATSAPP_DISPLAY}</strong>
         </a>
 
         <form className="contact-form" onSubmit={handleSubmit}>
@@ -104,7 +104,7 @@ export function ContactModal({ onClose }: ContactModalProps) {
             <span className="contact-sub">Откроется чат WhatsApp</span>
             <RollButton
               type="submit"
-              label="Отправить в WhatsApp ↗"
+              label="Отправить в WhatsApp"
               className="lime"
             />
           </div>
