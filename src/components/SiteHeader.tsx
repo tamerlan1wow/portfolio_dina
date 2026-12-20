@@ -11,10 +11,10 @@ interface SiteHeaderProps {
 }
 
 const NAV_ITEMS = [
-  { label: "Работы", href: "/#works" },
-  { label: "Плакаты", href: "/#posters" },
+  { label: "Проекты", href: "/#works" },
+  { label: "Posters", href: "/#posters" },
   { label: "Обо мне", href: "/#about" },
-  { label: "Команде", href: "/#team" },
+  { label: "Навыки", href: "/#team" },
   { label: "Контакты", href: "/#contact" },
 ];
 

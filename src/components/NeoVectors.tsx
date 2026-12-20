@@ -2,17 +2,19 @@ import type { SVGProps } from "react";
 
 type VectorProps = SVGProps<SVGSVGElement> & {
   chrome?: boolean;
+  outlined?: boolean;
 };
 
 /**
- * Sharp asymmetric double-star motif directly echoing Dina's original ALTER brand mark.
+ * Sharp asymmetric 4-point star motif echoing the original ALTER mark and PDF cover star.
  */
 export function AlterStarSigil({
   chrome = false,
+  outlined = false,
   className = "",
   ...props
 }: VectorProps) {
-  const gradId = "alter-star-chrome-v2";
+  const gradId = "alter-star-chrome-v3";
   return (
     <svg
       viewBox="0 0 120 140"
@@ -24,200 +26,94 @@ export function AlterStarSigil({
     >
       {chrome && (
         <defs>
-          <linearGradient
-            id={gradId}
-            x1="15"
-            y1="8"
-            x2="105"
-            y2="132"
-            gradientUnits="userSpaceOnUse"
-          >
+          <linearGradient id={gradId} x1="15" y1="8" x2="105" y2="132" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="30%" stopColor="#D2D6DE" />
-            <stop offset="55%" stopColor="#6B707B" />
-            <stop offset="80%" stopColor="#F2F4F8" />
-            <stop offset="100%" stopColor="#9DA3AF" />
+            <stop offset="35%" stopColor="#C4C7CE" />
+            <stop offset="60%" stopColor="#6E727D" />
+            <stop offset="85%" stopColor="#EFF1F5" />
+            <stop offset="100%" stopColor="#9FA4B0" />
           </linearGradient>
         </defs>
       )}
       <path
-        d="M66 4C67.5 34 73 50 112 56C74 62 68 78 64 136C59 80 51 64 10 58C49 52 60 35 66 4Z"
-        fill={chrome ? `url(#${gradId})` : "currentColor"}
+        d="M66 6C67.5 34 73 50 110 56C74 62 68 78 64 134C59 80 51 64 12 58C49 52 60 35 66 6Z"
+        fill={outlined ? "#FFFFFF" : chrome ? `url(#${gradId})` : "currentColor"}
+        stroke={outlined ? "#111111" : "none"}
+        strokeWidth={outlined ? "2.4" : undefined}
       />
-      <path
-        d="M27 64C28 77 32 84 48 87C32 90 28 97 27 116C25 97 21 90 4 87C21 84 25 77 27 64Z"
-        fill={chrome ? `url(#${gradId})` : "currentColor"}
-        opacity="0.88"
-      />
+      {!outlined && (
+        <path
+          d="M27 64C28 77 32 84 48 87C32 90 28 97 27 116C25 97 21 90 4 87C21 84 25 77 27 64Z"
+          fill={chrome ? `url(#${gradId})` : "currentColor"}
+          opacity="0.88"
+        />
+      )}
     </svg>
   );
 }
 
 /**
- * Monumental experimental "PORTFOLIO" art-directed display graphic inspired directly
- * by Dina's signature silver-halftone / liquid-chrome / neo-tribal cover aesthetic.
+ * Acid-green technical crosshair reticle inspired by the PDF portfolio cover.
  */
-export function HeroPortfolioWordmark({
+export function ReticleTarget({
   className = "",
   ...props
 }: SVGProps<SVGSVGElement>) {
   return (
     <svg
-      viewBox="0 0 1280 280"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      role="img"
-      aria-label="PORTFOLIO — Дина Шаймергенова"
+      aria-hidden="true"
       {...props}
     >
-      <defs>
-        <linearGradient id="pf-metal-fill" x1="0" y1="0" x2="1280" y2="260" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#1A1B1E" />
-          <stop offset="16%" stopColor="#3B3D42" />
-          <stop offset="28%" stopColor="#141517" />
-          <stop offset="44%" stopColor="#464950" />
-          <stop offset="56%" stopColor="#16171A" />
-          <stop offset="72%" stopColor="#34373D" />
-          <stop offset="86%" stopColor="#191A1D" />
-          <stop offset="100%" stopColor="#2E3035" />
-        </linearGradient>
-
-        <linearGradient id="pf-chrome-sheen" x1="80" y1="20" x2="1120" y2="250" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.85" />
-          <stop offset="22%" stopColor="#D7DBE2" stopOpacity="0.18" />
-          <stop offset="48%" stopColor="#FFFFFF" stopOpacity="0.62" />
-          <stop offset="75%" stopColor="#A2A7B2" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.55" />
-        </linearGradient>
-
-        <pattern id="pf-dots" width="8" height="8" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.15" fill="#FFFFFF" fillOpacity="0.12" />
-        </pattern>
-
-        <pattern id="pf-brush" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-          <line x1="0" y1="0" x2="0" y2="12" stroke="#FFFFFF" strokeWidth="0.7" strokeOpacity="0.08" />
-        </pattern>
-
-        <clipPath id="pf-letters-clip">
-          <text
-            x="640"
-            y="228"
-            textAnchor="middle"
-            fontFamily="var(--font-condensed), 'Arial Narrow', Impact, sans-serif"
-            fontWeight="800"
-            fontSize="266"
-            letterSpacing="16"
-          >
-            PORTFOLIO
-          </text>
-        </clipPath>
-      </defs>
-
-      <g stroke="#1C1D20" strokeOpacity="0.22" strokeWidth="1.25">
-        <path d="M18 118C92 48 194 40 278 102C362 164 440 232 542 184C644 136 726 32 848 56C970 80 1044 218 1172 198C1220 190 1252 166 1272 142" />
-        <path d="M40 164C132 106 218 228 338 220C458 212 512 62 638 42C764 22 864 236 996 228C1110 220 1184 114 1266 86" strokeOpacity="0.16" />
-        <path d="M262 24C294 94 252 174 304 252" strokeOpacity="0.18" />
-        <path d="M896 18C942 86 908 188 962 262" strokeOpacity="0.18" />
-      </g>
-
-      <g stroke="#18191C" strokeWidth="3.2" strokeLinecap="round" opacity="0.86">
-        <path d="M776 74L756 64M772 96L748 92M770 118L744 120M770 140L744 146M773 162L748 172M780 184L758 196M790 202L772 218" />
-        <path d="M892 74L912 64M896 96L920 92M898 118L924 120M898 140L924 146M895 162L920 172M888 184L910 196M878 202L896 218" />
-        <path d="M1116 74L1096 64M1112 96L1088 92M1110 118L1084 120M1110 140L1084 146M1113 162L1088 172M1120 184L1098 196" />
-        <path d="M1230 74L1250 64M1234 96L1258 92M1236 118L1262 120M1236 140L1262 146M1233 162L1258 172M1226 184L1248 196" />
-      </g>
-
-      <g clipPath="url(#pf-letters-clip)">
-        <rect x="0" y="0" width="1280" height="280" fill="url(#pf-metal-fill)" />
-        <rect x="0" y="0" width="1280" height="280" fill="url(#pf-dots)" />
-        <rect x="0" y="0" width="1280" height="280" fill="url(#pf-brush)" />
-
-        <path
-          d="M-40 180C120 90 210 20 340 85C470 150 560 40 720 95C880 150 960 20 1120 75C1200 105 1260 60 1320 40"
-          stroke="url(#pf-chrome-sheen)"
-          strokeWidth="34"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-20 235C160 155 280 245 450 160C620 75 740 230 920 155C1080 90 1180 210 1300 165"
-          stroke="#FFFFFF"
-          strokeOpacity="0.22"
-          strokeWidth="16"
-          strokeLinecap="round"
-        />
-        <path
-          d="M40 70C120 120 150 180 110 245"
-          stroke="#FFFFFF"
-          strokeOpacity="0.32"
-          strokeWidth="5"
-        />
-        <path
-          d="M210 55C290 110 240 190 315 245"
-          stroke="#C8FF00"
-          strokeOpacity="0.22"
-          strokeWidth="3"
-        />
-      </g>
-
-      <text
-        x="640"
-        y="228"
-        textAnchor="middle"
-        fontFamily="var(--font-condensed), 'Arial Narrow', Impact, sans-serif"
-        fontWeight="800"
-        fontSize="266"
-        letterSpacing="16"
-        fill="none"
-        stroke="#101113"
-        strokeWidth="1.6"
-        strokeOpacity="0.7"
-      >
-        PORTFOLIO
-      </text>
-
-      <g stroke="#141517" strokeWidth="1.9" strokeLinecap="round" opacity="0.72">
-        <path d="M56 76C86 78 106 96 106 122C106 148 84 166 56 172" />
-        <path d="M56 92C78 94 94 108 94 126C94 144 78 156 56 162" />
-        <path d="M56 108C70 110 82 118 82 130C82 142 70 148 56 152" />
-        <path d="M948 82C980 68 1016 74 1036 98C1056 122 1044 176 1062 194" />
-        <path d="M960 198C994 188 1022 196 1048 184" />
-      </g>
-
-      <path
-        d="M472 34C475 56 483 66 510 70C483 74 475 84 472 114C469 84 461 74 434 70C461 66 469 56 472 34Z"
-        fill="#FFFFFF"
-        fillOpacity="0.92"
-      />
-      <path
-        d="M472 34C475 56 483 66 510 70C483 74 475 84 472 114C469 84 461 74 434 70C461 66 469 56 472 34Z"
-        stroke="#141517"
-        strokeWidth="1.2"
-      />
-
-      <g transform="translate(652, 168)">
-        <circle cx="0" cy="0" r="24" stroke="#C8FF00" strokeWidth="1.6" strokeDasharray="3 3" />
-        <circle cx="0" cy="0" r="16" stroke="#C8FF00" strokeWidth="1.2" opacity="0.7" />
-        <circle cx="0" cy="0" r="7" stroke="#C8FF00" strokeWidth="2" />
-        <line x1="-30" y1="0" x2="-19" y2="0" stroke="#C8FF00" strokeWidth="1.4" />
-        <line x1="19" y1="0" x2="30" y2="0" stroke="#C8FF00" strokeWidth="1.4" />
-        <line x1="0" y1="-30" x2="0" y2="-19" stroke="#C8FF00" strokeWidth="1.4" />
-        <line x1="0" y1="19" x2="0" y2="30" stroke="#C8FF00" strokeWidth="1.4" />
-      </g>
+      <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" />
+      <circle cx="32" cy="32" r="10" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="32" cy="32" r="3" fill="currentColor" />
+      <line x1="32" y1="2" x2="32" y2="16" stroke="currentColor" strokeWidth="1.4" />
+      <line x1="32" y1="48" x2="32" y2="62" stroke="currentColor" strokeWidth="1.4" />
+      <line x1="2" y1="32" x2="16" y2="32" stroke="currentColor" strokeWidth="1.4" />
+      <line x1="48" y1="32" x2="62" y2="32" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
 }
 
 /**
- * Full-bleed liquid chrome silver wave & contour background from Photo #1.
+ * Acid-green dimension caliper bar (`|────────|`) from the PDF portfolio cover.
  */
-export function LiquidChromeBackdrop({
+export function CaliperBar({
   className = "",
   ...props
 }: SVGProps<SVGSVGElement>) {
   return (
     <svg
-      viewBox="0 0 1440 760"
+      viewBox="0 0 360 16"
+      fill="none"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+      {...props}
+    >
+      <line x1="2" y1="8" x2="358" y2="8" stroke="currentColor" strokeWidth="2" />
+      <line x1="2" y1="1" x2="2" y2="15" stroke="currentColor" strokeWidth="2" />
+      <line x1="358" y1="1" x2="358" y2="15" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/**
+ * Flowing organic wave ribbons, orbital coordinate arcs & wireframe waves
+ * translating the PDF cover's atmosphere into the dark hero backdrop.
+ */
+export function HeroOrganicBackdrop({
+  className = "",
+  ...props
+}: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 1440 860"
       fill="none"
       preserveAspectRatio="xMidYMid slice"
       xmlns="http://www.w3.org/2000/svg"
@@ -226,133 +122,77 @@ export function LiquidChromeBackdrop({
       {...props}
     >
       <defs>
-        <linearGradient id="lc-ribbon-1" x1="0" y1="0" x2="1440" y2="420" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-          <stop offset="28%" stopColor="#B8BCC4" stopOpacity="0.55" />
-          <stop offset="52%" stopColor="#FFFFFF" stopOpacity="0.88" />
-          <stop offset="76%" stopColor="#9499A3" stopOpacity="0.48" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.9" />
+        <linearGradient id="hero-ribbon-1" x1="0" y1="180" x2="1440" y2="420" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.03" />
+          <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.16" />
+          <stop offset="75%" stopColor="#D5FF38" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.02" />
         </linearGradient>
-        <linearGradient id="lc-ribbon-2" x1="1440" y1="80" x2="0" y2="640" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.72" />
-          <stop offset="40%" stopColor="#7C818C" stopOpacity="0.28" />
-          <stop offset="72%" stopColor="#F5F7FA" stopOpacity="0.75" />
-          <stop offset="100%" stopColor="#A9AEB8" stopOpacity="0.3" />
+        <linearGradient id="hero-ribbon-2" x1="0" y1="740" x2="1440" y2="660" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.02" />
+          <stop offset="35%" stopColor="#D5FF38" stopOpacity="0.2" />
+          <stop offset="70%" stopColor="#FFFFFF" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.02" />
         </linearGradient>
-        <filter id="lc-soft" x="-10%" y="-10%" width="120%" height="120%">
-          <feGaussianBlur stdDeviation="8" />
-        </filter>
       </defs>
 
-      <g filter="url(#lc-soft)">
-        <path
-          d="M-80 120C140 240 280 -40 520 70C760 180 940 -20 1190 95C1310 150 1410 110 1520 40"
-          stroke="url(#lc-ribbon-1)"
-          strokeWidth="62"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-60 220C210 95 380 280 680 150C980 20 1180 240 1500 130"
-          stroke="url(#lc-ribbon-2)"
-          strokeWidth="44"
-          strokeLinecap="round"
-        />
-        <path
-          d="M-100 560C180 420 420 630 740 500C1060 370 1240 590 1520 470"
-          stroke="url(#lc-ribbon-2)"
-          strokeWidth="36"
-          strokeLinecap="round"
-          opacity="0.7"
-        />
-      </g>
+      {/* Large sweeping architectural circle arcs */}
+      <circle cx="720" cy="430" r="390" stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="1" />
+      <ellipse cx="720" cy="430" rx="640" ry="185" transform="rotate(-8 720 430)" stroke="#FFFFFF" strokeOpacity="0.055" strokeWidth="1" />
 
+      {/* Upper flowing organic chrome wave ribbon */}
       <path
-        d="M-80 114C140 234 280 -46 520 64C760 174 940 -26 1190 89C1310 144 1410 104 1520 34"
-        stroke="#FFFFFF"
-        strokeOpacity="0.68"
-        strokeWidth="3.5"
+        d="M-40 245C180 120 390 340 690 215C960 105 1190 275 1480 170"
+        stroke="url(#hero-ribbon-1)"
+        strokeWidth="2.2"
       />
       <path
-        d="M-60 216C210 91 380 276 680 146C980 16 1180 236 1500 126"
+        d="M-40 285C210 175 430 375 730 250C1010 135 1230 305 1480 210"
         stroke="#FFFFFF"
-        strokeOpacity="0.45"
-        strokeWidth="2"
+        strokeOpacity="0.07"
+        strokeWidth="1"
       />
 
-      <g stroke="#1A1B1E" strokeOpacity="0.16" strokeWidth="1.2">
-        <path d="M-40 310C180 220 320 430 560 350C800 270 960 470 1220 370C1340 324 1410 350 1480 390" />
-        <path d="M120 -20C240 160 160 320 340 480C490 612 620 690 710 780" strokeOpacity="0.12" />
-        <path d="M1290 -20C1150 170 1260 330 1070 500C920 634 840 700 790 780" strokeOpacity="0.12" />
+      {/* Organic curved hairline loops & radiating spokes (abstract vector motif) */}
+      <path
+        d="M1120 305C1195 270 1255 325 1230 400C1205 470 1120 465 1105 405"
+        stroke="#FFFFFF"
+        strokeOpacity="0.13"
+        strokeWidth="1.2"
+      />
+      <g stroke="#D5FF38" strokeOpacity="0.32" strokeWidth="1.2" strokeLinecap="round">
+        <line x1="1250" y1="330" x2="1270" y2="322" />
+        <line x1="1256" y1="348" x2="1278" y2="346" />
+        <line x1="1254" y1="366" x2="1276" y2="371" />
+        <line x1="1245" y1="383" x2="1265" y2="394" />
       </g>
+
+      {/* Lower organic woven ribbon wave echoing PDF cover bottom edge */}
+      <path
+        d="M-40 775C220 715 440 815 720 755C1010 695 1210 795 1480 740"
+        stroke="url(#hero-ribbon-2)"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M-40 790C240 745 480 825 760 770C1030 718 1240 810 1480 760"
+        stroke="#FFFFFF"
+        strokeOpacity="0.09"
+        strokeWidth="1"
+        strokeDasharray="4 6"
+      />
     </svg>
   );
 }
 
 /**
- * Organic white wireframe mesh ribbon + sharp acid-lime horizon strip
- * matching the bottom band of Photo #1.
+ * Flowing symmetrical neo-tribal ornamental wing (cyber-sigilism inspired, balanced & crisp).
  */
-export function WireframeMeshDivider({
-  className = "",
-  withLimeRule = true,
-  ...props
-}: SVGProps<SVGSVGElement> & { withLimeRule?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 1440 84"
-      fill="none"
-      preserveAspectRatio="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-      {...props}
-    >
-      <defs>
-        <pattern id="mesh-hex" width="22" height="18" patternUnits="userSpaceOnUse">
-          <path
-            d="M0 9L6 1H16L22 9L16 17H6L0 9Z"
-            stroke="#FFFFFF"
-            strokeOpacity="0.78"
-            strokeWidth="0.95"
-            fill="none"
-          />
-        </pattern>
-        <clipPath id="mesh-wave-clip">
-          <path d="M0 24C140 4 280 48 440 22C600 -4 760 46 920 20C1080 -6 1260 44 1440 18V66C1260 48 1100 78 920 56C740 34 580 76 420 54C260 32 130 74 0 56V24Z" />
-        </clipPath>
-      </defs>
-
-      <g clipPath="url(#mesh-wave-clip)">
-        <rect x="0" y="0" width="1440" height="84" fill="#FFFFFF" fillOpacity="0.22" />
-        <rect x="0" y="0" width="1440" height="84" fill="url(#mesh-hex)" />
-      </g>
-
-      <path
-        d="M0 30C150 10 290 54 450 28C610 2 770 50 930 24C1090 -2 1270 46 1440 22"
-        stroke="#FFFFFF"
-        strokeOpacity="0.88"
-        strokeWidth="1.4"
-      />
-      <path
-        d="M0 48C160 66 300 22 470 46C640 70 800 20 960 46C1120 72 1280 28 1440 50"
-        stroke="#FFFFFF"
-        strokeOpacity="0.72"
-        strokeWidth="1.1"
-      />
-
-      {withLimeRule && (
-        <rect x="0" y="79" width="1440" height="5" fill="#C8FF00" />
-      )}
-    </svg>
-  );
-}
-
 export function NeoTribalWing({
   chrome = false,
   className = "",
   ...props
 }: VectorProps) {
-  const gradId = "neo-wing-chrome-v2";
+  const gradId = "neo-wing-chrome-v3";
   return (
     <svg
       viewBox="0 0 420 96"
@@ -364,17 +204,10 @@ export function NeoTribalWing({
     >
       {chrome && (
         <defs>
-          <linearGradient
-            id={gradId}
-            x1="0"
-            y1="48"
-            x2="420"
-            y2="48"
-            gradientUnits="userSpaceOnUse"
-          >
+          <linearGradient id={gradId} x1="0" y1="48" x2="420" y2="48" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#9EA3AE" />
             <stop offset="28%" stopColor="#FFFFFF" />
-            <stop offset="50%" stopColor="#848996" />
+            <stop offset="50%" stopColor="#D5FF38" />
             <stop offset="72%" stopColor="#F5F7FA" />
             <stop offset="100%" stopColor="#9EA3AE" />
           </linearGradient>
@@ -418,57 +251,9 @@ export function NeoTribalWing({
   );
 }
 
-export function CyberSigilOrb({
-  className = "",
-  ...props
-}: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 180 180"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-      {...props}
-    >
-      <ellipse
-        cx="90"
-        cy="90"
-        rx="78"
-        ry="28"
-        transform="rotate(-24 90 90)"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        opacity="0.65"
-      />
-      <ellipse
-        cx="90"
-        cy="90"
-        rx="78"
-        ry="28"
-        transform="rotate(24 90 90)"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        opacity="0.45"
-      />
-      <circle
-        cx="90"
-        cy="90"
-        r="46"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeDasharray="3 5"
-        opacity="0.5"
-      />
-      <path
-        d="M90 8L93 74L154 90L93 106L90 172L87 106L26 90L87 74L90 8Z"
-        fill="currentColor"
-      />
-      <circle cx="90" cy="90" r="8" fill="var(--orb-core, #D6D8DC)" />
-    </svg>
-  );
-}
-
+/**
+ * Full-width editorial vector divider with tapered linework, organic waves and star node.
+ */
 export function VectorSectionDivider({
   className = "",
   ...props
@@ -487,7 +272,7 @@ export function VectorSectionDivider({
       <line x1="652" y1="22" x2="1200" y2="22" stroke="currentColor" strokeOpacity="0.24" strokeWidth="1" />
       <path
         d="M600 3C602 15 609 20 634 22C609 24 602 29 600 41C598 29 591 24 566 22C591 20 598 15 600 3Z"
-        fill="currentColor"
+        fill="#D5FF38"
       />
       <path
         d="M524 22C542 15 554 14 568 22C554 30 542 29 524 22Z"
@@ -505,6 +290,9 @@ export function VectorSectionDivider({
   );
 }
 
+/**
+ * Compact Y2K chrome diamond-star accent icon.
+ */
 export function ChromeStarBadge({
   className = "",
   ...props
@@ -519,7 +307,7 @@ export function ChromeStarBadge({
       {...props}
     >
       <defs>
-        <linearGradient id="chrome-badge-grad-v2" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+        <linearGradient id="chrome-badge-grad-v3" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFFFFF" />
           <stop offset="35%" stopColor="#BFC4CE" />
           <stop offset="60%" stopColor="#5F6470" />
@@ -529,44 +317,15 @@ export function ChromeStarBadge({
       </defs>
       <path
         d="M18 1C19.4 11.4 24.6 16.6 35 18C24.6 19.4 19.4 24.6 18 35C16.6 24.6 11.4 19.4 1 18C11.4 16.6 16.6 11.4 18 1Z"
-        fill="url(#chrome-badge-grad-v2)"
+        fill="url(#chrome-badge-grad-v3)"
       />
     </svg>
   );
 }
 
-export function PortraitAuraVector({
-  className = "",
-  ...props
-}: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 340 420"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-      {...props}
-    >
-      <path
-        d="M22 68C22 30 56 14 112 14H244C294 14 322 42 322 96V334C322 384 290 406 232 406H94C46 406 22 380 22 326"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeOpacity="0.35"
-      />
-      <path
-        d="M312 18C314 34 320 40 336 42C320 44 314 50 312 66C310 50 304 44 288 42C304 40 310 34 312 18Z"
-        fill="currentColor"
-      />
-      <path
-        d="M28 356C29.5 369 34 374 47 376C34 378 29.5 383 28 396C26.5 383 22 378 9 376C22 374 26.5 369 28 356Z"
-        fill="currentColor"
-        opacity="0.7"
-      />
-    </svg>
-  );
-}
-
+/**
+ * Nine distinct custom neo-tribal / vector graphic marks for the "What I Can Bring to Your Team" grid.
+ */
 export function TeamGlyph({
   index,
   className = "",

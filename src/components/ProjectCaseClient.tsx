@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { BrandProject } from "@/data/portfolio";
-import { AlterStarSigil } from "./NeoVectors";
+import { AlterStarSigil, ReticleTarget } from "./NeoVectors";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { Lightbox, type LightboxImageItem } from "./Lightbox";
@@ -77,7 +77,7 @@ export function ProjectCaseClient({
       <SiteHeader onOpenContact={() => setContactOpen(true)} />
 
       <main>
-        {/* Project-branded dark gallery Hero */}
+        {/* Project-branded Hero */}
         <section
           className="case-hero"
           style={
@@ -106,6 +106,9 @@ export function ProjectCaseClient({
                 <div className="case-number-tag">
                   <AlterStarSigil width={16} height={18} />
                   <span>PROJECT {project.number}</span>
+                  {project.badgeText && (
+                    <span className="case-scope-pill">{project.badgeText}</span>
+                  )}
                 </div>
                 <h1 className="case-title">{project.displayTitle}</h1>
                 <p className="case-summary">{project.summary}</p>
@@ -141,6 +144,13 @@ export function ProjectCaseClient({
               </div>
             </div>
 
+            {project.scopeNote && (
+              <div className="case-scope-callout">
+                <ReticleTarget className="scope-reticle" />
+                <p>{project.scopeNote}</p>
+              </div>
+            )}
+
             {project.manifesto && (
               <blockquote className="case-manifesto">
                 {project.manifesto}
@@ -149,7 +159,7 @@ export function ProjectCaseClient({
           </div>
         </section>
 
-        {/* Sequential Visual Chapters on cohesive dark #131313 gallery surface */}
+        {/* Sequential Visual Chapters */}
         <section className="case-chapters">
           <div className="wrap case-chapters-inner">
             {project.sections.map((section) => {
@@ -160,11 +170,16 @@ export function ProjectCaseClient({
                     ? "chapter-media-showcase"
                     : section.layout === "banner"
                       ? "chapter-media-banner"
-                      : "chapter-media-grid-2";
+                      : section.layout === "logo-stage"
+                        ? "chapter-media-logo-stage"
+                        : section.layout === "series-equal"
+                          ? "chapter-media-series-equal"
+                          : "chapter-media-grid-2";
 
               const showPaletteBoard =
                 section.layout === "palette" ||
-                (project.slug === "alter" && section.number === "02");
+                (project.slug === "alter" && section.number === "02") ||
+                (project.slug === "dravix" && section.number === "01");
 
               return (
                 <article
@@ -182,6 +197,63 @@ export function ProjectCaseClient({
                     </div>
                     <p className="chapter-text">{section.text}</p>
                   </div>
+
+                  {section.media.length > 0 && (
+                    <div className={layoutClass}>
+                      {section.media.map((item) => {
+                        const isLogoStage = Boolean(item.lightStage || item.maxDisplayWidth);
+                        return (
+                          <figure
+                            key={item.src}
+                            className="case-figure"
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Увеличить: ${item.alt}`}
+                            onClick={() => openImage(item.src)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                openImage(item.src);
+                              }
+                            }}
+                          >
+                            <div
+                              className={`case-img-frame ${
+                                isLogoStage ? "is-logo-stage" : ""
+                              }`}
+                              style={
+                                item.lightStage
+                                  ? { backgroundColor: item.lightStage }
+                                  : undefined
+                              }
+                            >
+                              <img
+                                src={item.src}
+                                alt={item.alt}
+                                width={item.width}
+                                height={item.height}
+                                loading="lazy"
+                                style={
+                                  item.maxDisplayWidth
+                                    ? {
+                                        maxWidth: `${item.maxDisplayWidth}px`,
+                                        margin: "0 auto",
+                                      }
+                                    : undefined
+                                }
+                              />
+                            </div>
+                            {item.caption && (
+                              <figcaption className="case-figcaption">
+                                <span>{item.caption}</span>
+                                <span aria-hidden="true">↗</span>
+                              </figcaption>
+                            )}
+                          </figure>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {showPaletteBoard && (
                     <div className="palette-board">
@@ -220,43 +292,6 @@ export function ProjectCaseClient({
                         ))}
                       </div>
                     )}
-
-                  {section.media.length > 0 && (
-                    <div className={layoutClass}>
-                      {section.media.map((item) => (
-                        <figure
-                          key={item.src}
-                          className="case-figure"
-                          role="button"
-                          tabIndex={0}
-                          aria-label={`Увеличить: ${item.alt}`}
-                          onClick={() => openImage(item.src)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              openImage(item.src);
-                            }
-                          }}
-                        >
-                          <div className="case-img-frame">
-                            <img
-                              src={item.src}
-                              alt={item.alt}
-                              width={item.width}
-                              height={item.height}
-                              loading="lazy"
-                            />
-                          </div>
-                          {item.caption && (
-                            <figcaption className="case-figcaption">
-                              <span>{item.caption}</span>
-                              <span aria-hidden="true">↗</span>
-                            </figcaption>
-                          )}
-                        </figure>
-                      ))}
-                    </div>
-                  )}
                 </article>
               );
             })}

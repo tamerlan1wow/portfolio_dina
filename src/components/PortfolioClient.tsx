@@ -16,6 +16,9 @@ import { RollButton } from "./RollButton";
 import { CursorTrail } from "./CursorTrail";
 import {
   AlterStarSigil,
+  CaliperBar,
+  HeroOrganicBackdrop,
+  ReticleTarget,
   TeamGlyph,
   VectorSectionDivider,
 } from "./NeoVectors";
@@ -30,7 +33,7 @@ type LightboxState = {
 
 export function PortfolioClient() {
   const heroRef = useRef<HTMLElement>(null);
-  const heroNameWrapRef = useRef<HTMLDivElement>(null);
+  const heroStageRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -104,22 +107,22 @@ export function PortfolioClient() {
     return () => document.body.classList.remove("modal-open");
   }, [modalActive]);
 
-  // Hero scroll parallax: scale 1 -> 0.6, blur 0 -> 15px, hide hero past 100vh
+  // Hero scroll parallax: scale 1 -> 0.72, blur 0 -> 12px, hide hero past 100vh
   useEffect(() => {
     const hero = heroRef.current;
-    const nameWrap = heroNameWrapRef.current;
-    if (!hero || !nameWrap) return;
+    const stage = heroStageRef.current;
+    if (!hero || !stage) return;
 
     const onScroll = () => {
       const y = window.scrollY;
       const vh = window.innerHeight || 1;
       const docHeight = Math.max(document.documentElement.scrollHeight - vh, vh);
-      const progress = Math.min(Math.max(y / (docHeight * 0.22), 0), 1);
+      const progress = Math.min(Math.max(y / (docHeight * 0.2), 0), 1);
 
-      const scale = 1 - progress * 0.4;
-      const blur = progress * 15;
-      nameWrap.style.transform = `scale(${scale.toFixed(4)})`;
-      nameWrap.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
+      const scale = 1 - progress * 0.28;
+      const blur = progress * 12;
+      stage.style.transform = `scale(${scale.toFixed(4)})`;
+      stage.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
 
       if (y > vh) {
         hero.classList.add("is-hidden");
@@ -185,9 +188,14 @@ export function PortfolioClient() {
   return (
     <div id="top">
       {/* ===================================================
-          FIXED 100DVH DARK SWISS HERO (V1 signature + Neo-Tribal touch)
+          FIXED 100DVH HERO — PDF COVER DNA + SWISS EDITORIAL GRID
           =================================================== */}
       <header ref={heroRef} id="hero" className="hero">
+        {/* Halftone dot matrix & organic wave backdrop */}
+        <div className="hero-halftone" aria-hidden="true" />
+        <HeroOrganicBackdrop className="hero-organic-bg" />
+
+        {/* Desktop 4-column Swiss Topbar */}
         <div className="topbar grid4">
           <div className="topbar-col">
             <a
@@ -209,7 +217,7 @@ export function PortfolioClient() {
                   scrollToTarget("#works");
                 }}
               >
-                Работы
+                Проекты
               </a>
               <a
                 href="#posters"
@@ -218,7 +226,7 @@ export function PortfolioClient() {
                   scrollToTarget("#posters");
                 }}
               >
-                Плакаты
+                Posters
               </a>
               <a
                 href="#about"
@@ -236,7 +244,7 @@ export function PortfolioClient() {
                   scrollToTarget("#team");
                 }}
               >
-                Команде
+                Навыки
               </a>
             </nav>
           </div>
@@ -313,15 +321,57 @@ export function PortfolioClient() {
         {/* Interactive 3D Cursor Poster Trail */}
         <CursorTrail images={TRAIL_IMAGES} heroOnly />
 
-        {/* Giant edge-to-edge display name */}
-        <div ref={heroNameWrapRef} className="hero-name-wrap">
-          <FitText
-            text={SITE_META.firstName}
-            as="h1"
-            id="heroName"
-            className="hero-name"
-            maxViewportHeightRatio={0.56}
-          />
+        {/* Composed Experimental Hero Centerpiece */}
+        <div ref={heroStageRef} className="hero-stage">
+          {/* Editorial Meta Strip: Graphic Designer + Caliper Bar + Spec + Works CTA */}
+          <div className="hero-meta-band">
+            <div className="hero-role-cluster">
+              <div className="hero-role-badge">
+                <ReticleTarget className="hero-reticle" />
+                <span className="hero-role-en">{SITE_META.roleEn}</span>
+                <span className="hero-role-sep">/</span>
+                <span className="hero-role-ru">{SITE_META.role}</span>
+              </div>
+              <CaliperBar className="hero-caliper" />
+            </div>
+
+            <div className="hero-spec-cluster">
+              <p className="hero-spec-copy">{SITE_META.heroTaglineShort}</p>
+              <RollButton
+                label="Смотреть проекты ↓"
+                className="lime"
+                onClick={() => scrollToTarget("#works")}
+              />
+            </div>
+          </div>
+
+          {/* Giant Display Name + Perched Star Sigil + Experimental Framing */}
+          <div className="hero-display-wrap">
+            <AlterStarSigil outlined className="hero-perched-star" />
+            <FitText
+              text={SITE_META.firstName}
+              as="h1"
+              id="heroName"
+              className="hero-name"
+              maxViewportHeightRatio={0.34}
+            />
+          </div>
+
+          {/* Bottom Strip: Tracked Full Name + 4 PDF-Cover Plaques with #D5FF38 Underline */}
+          <div className="hero-foot-strip">
+            <div className="hero-surname-track">
+              <span>{SITE_META.lastName}</span>
+              <span className="hero-year-stamp">· 2026</span>
+            </div>
+
+            <div className="hero-plaques" aria-label="Ключевые направления">
+              {SITE_META.heroPlaques.map((item) => (
+                <span key={item} className="hero-plaque">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </header>
 
@@ -351,7 +401,7 @@ export function PortfolioClient() {
               scrollToTarget("#works");
             }}
           >
-            Работы
+            Проекты
           </a>
           <a
             href="#posters"
@@ -360,7 +410,7 @@ export function PortfolioClient() {
               scrollToTarget("#posters");
             }}
           >
-            Плакаты
+            Posters
           </a>
           <a
             href="#about"
@@ -378,7 +428,7 @@ export function PortfolioClient() {
               scrollToTarget("#team");
             }}
           >
-            Команде
+            Навыки
           </a>
           <a
             href="#contact"
@@ -430,23 +480,23 @@ export function PortfolioClient() {
       <div className="hero-spacer" aria-hidden="true" />
 
       {/* ===================================================
-          MAIN CONTENT CURTAIN (Slides smoothly over Hero)
+          MAIN CONTENT CURTAIN
           =================================================== */}
       <main className="page">
-        {/* Intro Lead Statement (Version 1 signature) */}
+        {/* Intro Lead Statement */}
         <SplitText text={SITE_META.introLead} as="p" className="lead" indent />
 
-        {/* Subtle Neo-Tribal Vector Divider */}
+        {/* Neo-Tribal Vector Divider */}
         <VectorSectionDivider className="vector-divider" />
 
         {/* ===================================================
-            WORKS: 5 CONSOLIDATED BRAND PROJECTS -> DEDICATED PAGES
+            SELECTED PROJECTS — 5 CONSOLIDATED BRAND CASES
             =================================================== */}
         <section id="works" className="block">
           <div className="section-head" data-reveal>
             <div className="section-title-group">
               <AlterStarSigil className="section-star" />
-              <h2 className="h2">Работы</h2>
+              <h2 className="h2">Избранные проекты</h2>
               <span className="section-serif">Selected Works</span>
             </div>
             <span className="section-meta">05 кейсов · {SITE_META.tagline}</span>
@@ -476,9 +526,9 @@ export function PortfolioClient() {
                     <span className="project-index-badge">
                       PROJECT {project.number}
                     </span>
-                    {project.featured && (
+                    {project.badgeText && (
                       <span className="project-featured-badge">
-                        ДИПЛОМНЫЙ КЕЙС
+                        {project.badgeText}
                       </span>
                     )}
                   </div>
@@ -545,17 +595,17 @@ export function PortfolioClient() {
         </section>
 
         {/* ===================================================
-            POSTERS: 5 CLEAN POSTERS (NO BLACK OPIUM, NO GUMMIES)
+            POSTERS — 5 STANDALONE POSTERS
             =================================================== */}
         <section id="posters" className="block">
           <div className="section-head" data-reveal>
             <div className="section-title-group">
               <AlterStarSigil className="section-star" />
-              <h2 className="h2">Плакаты</h2>
-              <span className="section-serif">Poster Design</span>
+              <h2 className="h2">Posters</h2>
+              <span className="section-serif">Плакатная графика</span>
             </div>
             <span className="section-meta">
-              Оригинальные пропорции · Нажмите для увеличения
+              Самостоятельные плакаты · Оригинальные пропорции
             </span>
           </div>
 
@@ -598,7 +648,7 @@ export function PortfolioClient() {
         </section>
 
         {/* ===================================================
-            ABOUT ME (KEPT FROM V1 + DIPLOMA ROW)
+            ABOUT ME + OFFICIAL DIPLOMA
             =================================================== */}
         <section id="about" className="about">
           <SplitText text={SITE_META.aboutLead} as="p" className="lead" indent />
@@ -695,18 +745,31 @@ export function PortfolioClient() {
         </section>
 
         {/* ===================================================
-            WHAT I CAN BRING TO YOUR TEAM (Harmonized dark grid)
+            SKILLS, DIRECTIONS & TEAM VALUE
             =================================================== */}
         <section id="team" className="block">
           <div className="section-head" data-reveal>
             <div className="section-title-group">
               <AlterStarSigil className="section-star" />
-              <h2 className="h2">Чем я полезна команде</h2>
-              <span className="section-serif">Team Value</span>
+              <h2 className="h2">Направления и навыки</h2>
+              <span className="section-serif">Skills &amp; Team Value</span>
             </div>
             <span className="section-meta">{SITE_META.teamIntro}</span>
           </div>
 
+          {/* 6 Core Directions Plaques with #D5FF38 bottom accent */}
+          <div className="directions-plaques" data-reveal>
+            {SITE_META.services.map((service, i) => (
+              <div key={service} className="direction-plaque">
+                <span className="direction-plaque-num">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="direction-plaque-label">{service}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* 9 Team Value Blocks */}
           <div className="team-grid">
             {SITE_META.teamCapabilities.map((cap, idx) => (
               <div
