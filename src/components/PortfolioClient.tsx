@@ -744,31 +744,50 @@ export function PortfolioClient() {
         </section>
 
         {/* ===================================================
-            SKILLS, DIRECTIONS & TEAM VALUE
+            SKILLS, DIRECTIONS & TEAM VALUE (Elevated Editorial Stage)
             =================================================== */}
-        <section id="team" className="block">
-          <div className="section-head" data-reveal>
-            <div className="section-title-group">
-              <AlterStarSigil className="section-star" />
-              <h2 className="h2">Направления и навыки</h2>
-              <span className="section-serif">Skills &amp; Team Value</span>
+        <section id="team" className="block skills-stage">
+          <div className="skills-halftone" aria-hidden="true" />
+
+          <div className="section-head skills-head" data-reveal>
+            <div className="skills-head-left">
+              <div className="skills-kicker">
+                <ReticleTarget className="skills-reticle" />
+                <span>DIRECTIONS &amp; CAPABILITIES</span>
+              </div>
+              <div className="section-title-group">
+                <h2 className="h2 skills-title">Направления и навыки</h2>
+                <span className="section-serif">Skills &amp; Team Value</span>
+              </div>
+              <CaliperBar className="skills-caliper" />
             </div>
-            <span className="section-meta">{SITE_META.teamIntro}</span>
+            <p className="skills-intro-lead">{SITE_META.teamIntro}</p>
           </div>
 
-          {/* 6 Core Directions Plaques with #D5FF38 bottom accent */}
+          {/* 6 Core Directions — Large Bold 3x2 Plaques */}
           <div className="directions-plaques" data-reveal>
             {SITE_META.services.map((service, i) => (
               <div key={service} className="direction-plaque">
-                <span className="direction-plaque-num">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="direction-plaque-label">{service}</span>
+                <div className="direction-plaque-top">
+                  <span className="direction-plaque-num">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <AlterStarSigil className="direction-plaque-star" />
+                </div>
+                <h3 className="direction-plaque-label">{service}</h3>
               </div>
             ))}
           </div>
 
-          {/* 9 Team Value Blocks */}
+          {/* Subheader separating Directions from Team Value */}
+          <div className="team-subhead" data-reveal>
+            <span className="team-subhead-label">
+              ЧЕМ Я ПОЛЕЗНА ДИЗАЙН-КОМАНДЕ
+            </span>
+            <span className="team-subhead-count">09 ЗАДАЧ И КОМПЕТЕНЦИЙ</span>
+          </div>
+
+          {/* 9 Bigger Stylish Neo-Tribal Capability Cards */}
           <div className="team-grid">
             {SITE_META.teamCapabilities.map((cap, idx) => (
               <div
@@ -777,11 +796,15 @@ export function PortfolioClient() {
                 data-reveal
               >
                 <div className="team-card-top">
-                  <TeamGlyph index={idx} className="team-glyph" />
+                  <div className="team-glyph-box">
+                    <TeamGlyph index={idx} className="team-glyph" />
+                  </div>
                   <span className="team-num">{cap.number}</span>
                 </div>
-                <h3 className="team-card-title">{cap.title}</h3>
-                <p className="team-card-detail">{cap.detail}</p>
+                <div className="team-card-copy">
+                  <h3 className="team-card-title">{cap.title}</h3>
+                  <p className="team-card-detail">{cap.detail}</p>
+                </div>
               </div>
             ))}
           </div>
